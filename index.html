@@ -17,8 +17,6 @@
   --ok:#4ade80;
   --err:#f87171;
   --warn:#fbbf24;
-  --alb:#f8fafc;
-  --negru:#6366f1;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -44,30 +42,29 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 button{border-radius:8px;padding:8px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #352b5e;background:#0f0b1f;color:var(--tx)}
 button.pri{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#171005;border:0}
-button.sec:hover,button:hover{filter:brightness(1.08)}
+button:hover{filter:brightness(1.08)}
 
 .log{max-height:150px;overflow-y:auto;background:#0b0816;border:1px solid #261f42;border-radius:8px;padding:8px;font-size:11px;color:var(--mu);margin-top:8px}
 .log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 
 /* SCENA ARENA */
 .stage-wrap{position:relative;display:flex;flex-direction:column;height:100vh;background:radial-gradient(circle at 50% 15%,#221647 0%,#090613 68%);overflow:hidden}
-.stage-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(10,7,20,.65);backdrop-filter:blur(6px);z-index:5}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(10,7,20,.65);backdrop-filter:blur(6px);z-index:5}
 .score-bar{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px}
 .sc-alb{color:#ffffff}
 .sc-negru{color:#a5b4fc}
 
-.arena{position:relative;flex:1;min-height:0;display:grid;grid-template-rows:1.15fr auto auto auto;gap:8px;padding:12px 16px 14px;overflow:hidden}
+.arena{position:relative;flex:1;min-height:0;display:grid;grid-template-rows:1.2fr auto auto auto;gap:8px;padding:12px 16px 14px;overflow:hidden}
 
 /* RING BOX / KARATE */
-.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:175px}
+.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:190px}
 .ring{
   position:relative;
-  width:min(760px,100%);
+  width:min(820px,100%);
   height:100%;
-  min-height:165px;
+  min-height:180px;
   border-radius:18px;
-  background:
-    radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),rgba(12,9,26,.92) 72%);
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),rgba(12,9,26,.92) 72%);
   border:2px solid rgba(255,255,255,.22);
   box-shadow:0 0 36px rgba(99,102,241,.18),inset 0 0 28px rgba(0,0,0,.65);
   display:grid;
@@ -75,6 +72,7 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
   align-items:center;
   padding:12px 18px;
   gap:10px;
+  overflow:hidden;
 }
 .ring::before{
   content:"";
@@ -93,21 +91,57 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
   justify-content:center;
   gap:6px;
   z-index:2;
-  transition:transform .16s ease;
+  --tx:0px;
+  --rot:0deg;
+  --ty:0px;
+  transform:translate(var(--tx),var(--ty)) rotate(var(--rot));
+  transition:transform .28s cubic-bezier(.22,.8,.36,1),opacity .25s ease;
 }
-.fighter.hit{animation:fHit .28s ease}
-@keyframes fHit{
-  0%{transform:scale(1)}
-  35%{transform:scale(1.1) translateY(-4px)}
-  100%{transform:scale(1)}
+
+/* MIȘCARE SPRE ADVERSAR */
+.fighter.alb.lunge{--tx:95px;--ty:-4px}
+.fighter.negru.lunge{--tx:-95px;--ty:-4px}
+
+/* IMPACT / LOVITURĂ PRIMITĂ */
+.fighter.alb.hit{animation:hitAlb .32s ease}
+.fighter.negru.hit{animation:hitNegru .32s ease}
+@keyframes hitAlb{
+  0%{transform:translate(var(--tx),0) rotate(0deg)}
+  40%{transform:translate(calc(var(--tx) - 18px),2px) rotate(-7deg)}
+  100%{transform:translate(var(--tx),0) rotate(0deg)}
 }
+@keyframes hitNegru{
+  0%{transform:translate(var(--tx),0) rotate(0deg)}
+  40%{transform:translate(calc(var(--tx) + 18px),2px) rotate(7deg)}
+  100%{transform:translate(var(--tx),0) rotate(0deg)}
+}
+
+/* CĂDERE LA PODEA (KNOCKDOWN) */
+.fighter.alb.down{--tx:-24px;--ty:26px;--rot:-78deg;opacity:.75}
+.fighter.negru.down{--tx:24px;--ty:26px;--rot:78deg;opacity:.75}
+
+.ko-tag{
+  position:absolute;
+  top:-10px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:#ef4444;
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.06em;
+  display:none;
+  box-shadow:0 0 12px rgba(239,68,68,.7);
+}
+.fighter.down .ko-tag{display:block}
+
 .f-name{
   padding:4px 10px;
   border-radius:99px;
   font-size:12.5px;
   font-weight:800;
   letter-spacing:.03em;
-  max-width:170px;
+  max-width:175px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -145,8 +179,14 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
 .fighter.negru .hp-fill{background:#818cf8}
 .f-pts{font-size:11px;color:var(--mu);font-weight:700}
 
-.vs-badge{
+.vs-box{
   z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.vs-badge{
   padding:6px 10px;
   border-radius:999px;
   background:rgba(255,209,102,.14);
@@ -155,6 +195,13 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
   font-weight:900;
   font-size:12px;
   letter-spacing:.08em;
+}
+.move-status{
+  font-size:11px;
+  color:#fde68a;
+  font-weight:700;
+  text-align:center;
+  max-width:150px;
 }
 
 /* MASA VIP CU ȘAMPANIE (CADOURI) */
@@ -243,8 +290,15 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
           <input id="inNegru" value="Luptător Negru">
         </div>
       </div>
+      <div class="row">
+        <div>
+          <label for="inKoGap">Prag cădere (diferență pct)</label>
+          <input id="inKoGap" type="number" min="30" step="10" value="150">
+        </div>
+      </div>
       <div class="btns">
-        <button class="sec" id="bResetRound">↻ Reset rundă & scor</button>
+        <button id="bStandUp">↑ Ridică luptătorii</button>
+        <button id="bResetRound">↻ Reset rundă & scor</button>
       </div>
     </div>
 
@@ -264,16 +318,17 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
 
     <div class="box">
       <h2>Simulator (Test fără Live)</h2>
+      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mu)">În chat, cine scrie <b>alb</b> merge la Alb, cine scrie <b>negru</b> merge la Negru. Sau alege tabăra mai jos:</p>
       <div class="row">
         <div>
           <label for="simUser">Nickname</label>
-          <input id="simUser" value="alex_vip">
+          <input id="simUser" value="user_negru">
         </div>
         <div>
           <label for="simSide">Tabără</label>
           <select id="simSide">
             <option value="alb">Alb</option>
-            <option value="negru">Negru</option>
+            <option value="negru" selected>Negru</option>
           </select>
         </div>
       </div>
@@ -281,6 +336,8 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
         <button class="pri" id="bSimLike">♥ Inimioare (+10)</button>
         <button class="pri" id="bSimShare">↗ Share (spre ring)</button>
         <button class="pri" id="bSimGift">🥂 Cadou (Masă VIP)</button>
+        <button id="bSimChatAlb">Chat „alb”</button>
+        <button id="bSimChatNegru">Chat „negru”</button>
       </div>
       <div class="log" id="logBox">Gata de testare.</div>
     </div>
@@ -302,15 +359,20 @@ button.sec:hover,button:hover{filter:brightness(1.08)}
       <section class="ring-zone">
         <div class="ring">
           <div class="fighter alb" id="fAlb">
+            <span class="ko-tag">LA PODEA</span>
             <div class="f-name" id="nameAlb">Luptător Alb</div>
             <div class="f-avatar">🥋</div>
             <div class="hp-wrap"><div class="hp-fill" id="hpAlb"></div></div>
             <div class="f-pts" id="ptsAlb">0 pct</div>
           </div>
 
-          <div class="vs-badge">VS</div>
+          <div class="vs-box">
+            <div class="vs-badge">VS</div>
+            <div class="move-status" id="moveStatus">În gardă</div>
+          </div>
 
           <div class="fighter negru" id="fNegru">
+            <span class="ko-tag">LA PODEA</span>
             <div class="f-name" id="nameNegru">Luptător Negru</div>
             <div class="f-avatar">🥊</div>
             <div class="hp-wrap"><div class="hp-fill" id="hpNegru"></div></div>
@@ -359,17 +421,20 @@ const LS_KEY = 'arena_stelelor_v1';
 const state = {
   albName: 'Luptător Alb',
   negruName: 'Luptător Negru',
+  koGap: 150,
   albScore: 0,
   negruScore: 0,
+  manualKnockdown: null, // 'alb' | 'negru' | null
   wsUrl: 'ws://localhost:21213/',
   wsAuto: false,
-  spectators: {} // nick -> { nick, side, likes, shares, gifts, tier: 'hall'|'front'|'vip' }
+  spectators: {}
 };
 
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
   if (saved.albName) state.albName = saved.albName;
   if (saved.negruName) state.negruName = saved.negruName;
+  if (saved.koGap) state.koGap = Number(saved.koGap) || 150;
   if (saved.wsUrl) state.wsUrl = saved.wsUrl;
   if (typeof saved.wsAuto === 'boolean') state.wsAuto = saved.wsAuto;
 } catch (e) {}
@@ -379,6 +444,7 @@ function saveState() {
     localStorage.setItem(LS_KEY, JSON.stringify({
       albName: state.albName,
       negruName: state.negruName,
+      koGap: state.koGap,
       wsUrl: state.wsUrl,
       wsAuto: state.wsAuto
     }));
@@ -393,60 +459,115 @@ function logMsg(txt) {
   while (box.children.length > 50) box.lastChild.remove();
 }
 
-function hitFighter(side, points) {
-  const s = side === 'negru' ? 'negru' : 'alb';
-  if (s === 'alb') state.albScore += points;
-  else state.negruScore += points;
-
-  const el = s === 'alb' ? $('#fAlb') : $('#fNegru');
-  el.classList.remove('hit');
-  void el.offsetWidth;
-  el.classList.add('hit');
+function detectSideFromText(raw) {
+  const t = String(raw || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (/\b(negru|neagra|2|dreapta)\b/.test(t)) return 'negru';
+  if (/\b(alb|alba|1|stanga)\b/.test(t)) return 'alb';
+  return null;
 }
 
-function getOrCreateSpec(nick, side) {
+function resolveSide(nick, explicitSide) {
+  if (explicitSide === 'alb' || explicitSide === 'negru') return explicitSide;
   const clean = String(nick || 'Spectator').trim().slice(0, 24) || 'Spectator';
+  if (state.spectators[clean] && state.spectators[clean].side) {
+    return state.spectators[clean].side;
+  }
+  const sim = $('#simSide') ? $('#simSide').value : 'alb';
+  return sim === 'negru' ? 'negru' : 'alb';
+}
+
+let lungeTimer = null;
+function triggerFightMotion(attackerSide, points, label) {
+  const atk = attackerSide === 'negru' ? 'negru' : 'alb';
+  const def = atk === 'alb' ? 'negru' : 'alb';
+
+  if (atk === 'alb') state.albScore += points;
+  else state.negruScore += points;
+
+  // Dacă un luptător era căzut și tabăra lui recuperează diferența, se ridică automat
+  const diff = state.albScore - state.negruScore;
+  if (Math.abs(diff) < state.koGap) {
+    state.manualKnockdown = null;
+  }
+
+  const elAtk = atk === 'alb' ? $('#fAlb') : $('#fNegru');
+  const elDef = def === 'alb' ? $('#fAlb') : $('#fNegru');
+
+  clearTimeout(lungeTimer);
+  $('#fAlb').classList.remove('lunge', 'hit');
+  $('#fNegru').classList.remove('lunge', 'hit');
+  void elAtk.offsetWidth;
+
+  elAtk.classList.add('lunge');
+  elDef.classList.add('hit');
+  $('#moveStatus').textContent = label;
+
+  lungeTimer = setTimeout(() => {
+    $('#fAlb').classList.remove('lunge', 'hit');
+    $('#fNegru').classList.remove('lunge', 'hit');
+    $('#moveStatus').textContent = 'În gardă';
+  }, 550);
+}
+
+function getOrCreateSpec(nick, side, lockSide = false) {
+  const clean = String(nick || 'Spectator').trim().slice(0, 24) || 'Spectator';
+  const chosenSide = resolveSide(clean, side);
   if (!state.spectators[clean]) {
     state.spectators[clean] = {
       nick: clean,
-      side: side === 'negru' ? 'negru' : 'alb',
+      side: chosenSide,
       likes: 0,
       shares: 0,
       gifts: 0,
       tier: 'hall'
     };
-  } else if (side === 'alb' || side === 'negru') {
+  } else if (lockSide && (side === 'alb' || side === 'negru')) {
     state.spectators[clean].side = side;
   }
   return state.spectators[clean];
 }
 
+function onChat(nick, text, explicitSide) {
+  const detected = explicitSide || detectSideFromText(text);
+  if (!detected) return;
+  const sp = getOrCreateSpec(nick, detected, true);
+  if ($('#simSide')) $('#simSide').value = detected;
+  renderArena(sp.nick);
+  logMsg(`💬 ${sp.nick} a ales tabăra ${detected.toUpperCase()} (${detected === 'alb' ? state.albName : state.negruName})`);
+}
+
 function onLike(nick, count = 10, side) {
-  const sp = getOrCreateSpec(nick, side);
+  const sp = getOrCreateSpec(nick, side, false);
   const pts = Math.max(1, Number(count) || 1);
   sp.likes += pts;
-  hitFighter(sp.side, pts);
+  const atkName = sp.side === 'alb' ? state.albName : state.negruName;
+  triggerFightMotion(sp.side, pts, `${atkName} avansează!`);
   renderArena(sp.nick);
-  logMsg(`♥ ${sp.nick} (+${pts} inimioare) -> ${sp.side === 'alb' ? state.albName : state.negruName}`);
+  logMsg(`♥ ${sp.nick} (+${pts} inimioare) -> ${atkName}`);
 }
 
 function onShare(nick, side) {
-  const sp = getOrCreateSpec(nick, side);
+  const sp = getOrCreateSpec(nick, side, false);
   sp.shares += 1;
   if (sp.tier === 'hall') sp.tier = 'front';
-  hitFighter(sp.side, 25);
+  const atkName = sp.side === 'alb' ? state.albName : state.negruName;
+  triggerFightMotion(sp.side, 25, `↗ ${atkName} atacă!`);
   renderArena(sp.nick);
-  logMsg(`↗ ${sp.nick} a dat Share -> Primul Rând`);
+  logMsg(`↗ ${sp.nick} a dat Share -> Primul Rând (${atkName})`);
 }
 
 function onGift(nick, diamonds = 1, side) {
-  const sp = getOrCreateSpec(nick, side);
+  const sp = getOrCreateSpec(nick, side, false);
   const val = Math.max(1, Number(diamonds) || 1);
   sp.gifts += val;
   sp.tier = 'vip';
-  hitFighter(sp.side, 50 * val);
+  const atkName = sp.side === 'alb' ? state.albName : state.negruName;
+  triggerFightMotion(sp.side, 50 * val, `🥂 ${atkName} lovește VIP!`);
   renderArena(sp.nick);
-  logMsg(`🥂 ${sp.nick} a trimis cadou -> MASA VIP ȘAMPANIE`);
+  logMsg(`🥂 ${sp.nick} a trimis cadou -> MASA VIP ȘAMPANIE (${atkName})`);
 }
 
 function renderArena(highlightNick = '') {
@@ -458,8 +579,23 @@ function renderArena(highlightNick = '') {
   $('#ptsNegru').textContent = `${state.negruScore} pct`;
 
   const total = Math.max(1, state.albScore + state.negruScore);
-  $('#hpAlb').style.width = `${Math.round((state.albScore / total) * 100)}%`;
-  $('#hpNegru').style.width = `${Math.round((state.negruScore / total) * 100)}%`;
+  const albPct = Math.round((state.albScore / total) * 100);
+  const negruPct = 100 - albPct;
+  $('#hpAlb').style.width = `${albPct}%`;
+  $('#hpNegru').style.width = `${negruPct}%`;
+
+  // Cădere la podea dacă diferența trece de pragul setat
+  const gap = state.albScore - state.negruScore;
+  let downSide = state.manualKnockdown;
+  if (!downSide && gap >= state.koGap) downSide = 'negru';
+  else if (!downSide && gap <= -state.koGap) downSide = 'alb';
+
+  $('#fAlb').classList.toggle('down', downSide === 'alb');
+  $('#fNegru').classList.toggle('down', downSide === 'negru');
+  if (downSide) {
+    const fallenName = downSide === 'alb' ? state.albName : state.negruName;
+    $('#moveStatus').textContent = `${fallenName} a căzut!`;
+  }
 
   const vipEl = $('#vipList');
   const frontEl = $('#frontList');
@@ -475,7 +611,7 @@ function renderArena(highlightNick = '') {
     const chip = document.createElement('div');
     chip.className = 'spec' + (sp.tier === 'vip' ? ' vip' : sp.tier === 'front' ? ' front' : '') + (sp.nick === highlightNick ? ' pop' : '');
     const badge = sp.tier === 'vip' ? '🥂 VIP' : sp.tier === 'front' ? `↗ ${sp.shares}` : `♥ ${sp.likes}`;
-    const mark = sp.side === 'alb' ? '⬜' : '⬛';
+    const mark = sp.side === 'alb' ? '⬜ ALB' : '⬛ NEGRU';
     chip.innerHTML = `<span>${mark}</span><span>${esc(sp.nick)}</span><span class="tag">${badge}</span>`;
 
     if (sp.tier === 'vip') {
@@ -524,10 +660,10 @@ function connectWs() {
         const evName = msg.event || msg.type || '';
         const d = msg.data || msg;
         const user = d.nickname || d.uniqueId || d.user || 'Spectator';
-        const txt = String(d.comment || d.text || '').toLowerCase();
-        const side = txt.includes('negru') ? 'negru' : txt.includes('alb') ? 'alb' : undefined;
+        const txt = String(d.comment || d.text || '');
+        const side = detectSideFromText(txt);
         if (evName === 'chat') {
-          if (side) { getOrCreateSpec(user, side); renderArena(user); logMsg(`${user} a ales ${side.toUpperCase()}`); }
+          onChat(user, txt, side);
         } else if (evName === 'like') {
           onLike(user, d.likeCount || d.repeatCount || 1, side);
         } else if (evName === 'share') {
@@ -554,11 +690,13 @@ function disconnectWs() {
 /* EVENIMENTE UI */
 $('#inAlb').value = state.albName;
 $('#inNegru').value = state.negruName;
+$('#inKoGap').value = state.koGap;
 $('#wsUrl').value = state.wsUrl;
 $('#wsAuto').checked = state.wsAuto;
 
 $('#inAlb').oninput = e => { state.albName = e.target.value || 'Luptător Alb'; saveState(); renderArena(); };
 $('#inNegru').oninput = e => { state.negruName = e.target.value || 'Luptător Negru'; saveState(); renderArena(); };
+$('#inKoGap').oninput = e => { state.koGap = Math.max(30, Number(e.target.value) || 150); saveState(); renderArena(); };
 $('#wsAuto').onchange = e => { state.wsAuto = e.target.checked; saveState(); };
 
 $('#bWsOn').onclick = connectWs;
@@ -567,11 +705,26 @@ $('#bWsOff').onclick = disconnectWs;
 $('#bSimLike').onclick = () => onLike($('#simUser').value, 10, $('#simSide').value);
 $('#bSimShare').onclick = () => onShare($('#simUser').value, $('#simSide').value);
 $('#bSimGift').onclick = () => onGift($('#simUser').value, 1, $('#simSide').value);
+$('#bSimChatAlb').onclick = () => onChat($('#simUser').value, 'alb', 'alb');
+$('#bSimChatNegru').onclick = () => onChat($('#simUser').value, 'negru', 'negru');
+
+$('#bStandUp').onclick = () => {
+  state.manualKnockdown = null;
+  if (Math.abs(state.albScore - state.negruScore) >= state.koGap) {
+    state.albScore = 0;
+    state.negruScore = 0;
+  }
+  $('#moveStatus').textContent = 'În gardă';
+  renderArena();
+  logMsg('Luptătorii au revenit în gardă.');
+};
 
 $('#bResetRound').onclick = () => {
   state.albScore = 0;
   state.negruScore = 0;
+  state.manualKnockdown = null;
   state.spectators = {};
+  $('#moveStatus').textContent = 'În gardă';
   renderArena();
   logMsg('Rundă și sală resetate.');
 };
