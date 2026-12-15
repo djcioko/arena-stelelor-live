@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
-.app{display:grid;grid-template-columns:minmax(310px,390px) 1fr;height:100vh;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(315px,400px) 1fr;height:100vh;overflow:hidden}
 .panel{background:var(--pn);border-right:1px solid var(--bd);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .hdr h1{margin:0;font-size:15px;letter-spacing:.06em;background:linear-gradient(90deg,#ffffff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -45,15 +45,16 @@ button{border-radius:8px;padding:8px 11px;font:inherit;font-size:12px;font-weigh
 button.pri{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#171005;border:0}
 button:hover{filter:brightness(1.08)}
 
-.log{max-height:140px;overflow-y:auto;background:#0b0816;border:1px solid #261f42;border-radius:8px;padding:8px;font-size:11px;color:var(--mu);margin-top:8px}
+.log{max-height:135px;overflow-y:auto;background:#0b0816;border:1px solid #261f42;border-radius:8px;padding:8px;font-size:11px;color:var(--mu);margin-top:8px}
 .log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 
 /* SCENĂ ARENĂ */
 .stage-wrap{position:relative;display:flex;flex-direction:column;height:100vh;background:radial-gradient(ellipse at 50% 0%,#2b195c 0%,#0b0718 58%,#05030b 100%);overflow:hidden}
 .stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(10,7,20,.72);backdrop-filter:blur(6px);z-index:5}
-.score-bar{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px}
+.score-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;font-size:13px}
 .sc-alb{color:#ffffff}
 .sc-negru{color:#a5b4fc}
+.sup-pill{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0}
 .stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 .stage-viewport{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px 14px}
@@ -62,20 +63,63 @@ button:hover{filter:brightness(1.08)}
   width:100%;
   height:100%;
   display:grid;
-  grid-template-rows:1.3fr auto auto auto;
+  grid-template-rows:1.32fr auto auto auto;
   gap:8px;
   transform-origin:center center;
   transition:transform .08s ease-out;
   overflow:hidden;
 }
 
+/* BANNER HINT LA 15 SECUNDE & PRAGURI 1000+ */
+.hint-banner{
+  position:absolute;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%) translateY(-10px);
+  z-index:12;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(18,14,36,.92);
+  border:1.5px solid var(--gold);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.03em;
+  box-shadow:0 6px 24px rgba(0,0,0,.6);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;
+  white-space:nowrap;
+}
+.hint-banner.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.milestone-toast{
+  position:absolute;
+  top:42px;
+  left:50%;
+  transform:translateX(-50%) scale(.92);
+  z-index:13;
+  padding:7px 16px;
+  border-radius:12px;
+  background:linear-gradient(90deg,rgba(255,209,102,.96),rgba(255,159,28,.96));
+  color:#140e04;
+  font-size:12.5px;
+  font-weight:900;
+  box-shadow:0 8px 28px rgba(255,159,28,.45);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+  white-space:nowrap;
+}
+.milestone-toast.show{opacity:1;transform:translateX(-50%) scale(1)}
+
 /* RING BOX CU CORZI & REFLECTOARE */
-.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:205px}
+.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:215px}
 .ring{
   position:relative;
-  width:min(880px,100%);
+  width:min(900px,100%);
   height:100%;
-  min-height:195px;
+  min-height:205px;
   border-radius:20px;
   background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12),rgba(24,18,52,.9) 65%,rgba(9,6,20,.97) 100%);
   border:2px solid rgba(255,255,255,.28);
@@ -105,7 +149,7 @@ button:hover{filter:brightness(1.08)}
 }
 .ring.impact .ring-flash{opacity:1}
 
-/* NICKNAME ZBURĂTOR DIN MĂNUȘI SPRE TABĂRA ALEASĂ */
+/* AVALANȘĂ TAPURI / NICKNAME-URI CA PUMNI & SĂGEȚI CU VITEZĂ VIZIBILĂ */
 .glove-flyers{
   position:absolute;
   inset:0;
@@ -115,38 +159,42 @@ button:hover{filter:brightness(1.08)}
 }
 .fly-nick{
   position:absolute;
-  top:54%;
-  padding:3px 9px;
+  top:52%;
+  padding:4px 10px;
   border-radius:999px;
-  font-size:11px;
+  font-size:11.5px;
   font-weight:900;
   white-space:nowrap;
-  box-shadow:0 4px 14px rgba(0,0,0,.55);
-  animation:flyToAlb var(--dur,1.05s) cubic-bezier(.16,.84,.3,1) forwards;
+  box-shadow:0 5px 16px rgba(0,0,0,.6);
+  opacity:0;
 }
-.fly-nick.to-alb{
-  left:48%;
+/* Alb (stânga) aruncă spre Negru (dreapta) */
+.fly-nick.from-alb{
+  left:18%;
   background:#ffffff;
   color:#0f172a;
   border:1.5px solid #cbd5e1;
-  animation-name:flyToAlb;
+  animation:tapAlbToNegru var(--dur,1.95s) cubic-bezier(.22,.72,.35,1) forwards;
 }
-.fly-nick.to-negru{
-  left:52%;
+/* Negru (dreapta) aruncă spre Alb (stânga) */
+.fly-nick.from-negru{
+  right:18%;
   background:#1e1b4b;
   color:#e0e7ff;
   border:1.5px solid #818cf8;
-  animation-name:flyToNegru;
+  animation:tapNegruToAlb var(--dur,1.95s) cubic-bezier(.22,.72,.35,1) forwards;
 }
-@keyframes flyToAlb{
-  0%{transform:translate(-50%,0) translateY(var(--yOff,0px)) scale(.75);opacity:0}
-  18%{opacity:1}
-  100%{transform:translate(-340px,var(--yEnd,-32px)) scale(1.06);opacity:0}
+@keyframes tapAlbToNegru{
+  0%{transform:translate(0,var(--yOff,0px)) scale(.85);opacity:0}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{transform:translate(470px,var(--yEnd,-18px)) scale(1.06);opacity:0}
 }
-@keyframes flyToNegru{
-  0%{transform:translate(-50%,0) translateY(var(--yOff,0px)) scale(.75);opacity:0}
-  18%{opacity:1}
-  100%{transform:translate(240px,var(--yEnd,-32px)) scale(1.06);opacity:0}
+@keyframes tapNegruToAlb{
+  0%{transform:translate(0,var(--yOff,0px)) scale(.85);opacity:0}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{transform:translate(-470px,var(--yEnd,-18px)) scale(1.06);opacity:0}
 }
 
 /* ZONE CONFETTI CÂȘTIGĂTOR */
@@ -168,12 +216,12 @@ button:hover{filter:brightness(1.08)}
   height:13px;
   border-radius:2px;
   opacity:.95;
-  animation:confettiFall var(--dur,1.9s) linear forwards;
+  animation:confettiFall var(--dur,2s) linear forwards;
 }
 @keyframes confettiFall{
   0%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}
   80%{opacity:1}
-  100%{transform:translateY(240px) rotate(540deg) scale(.85);opacity:0}
+  100%{transform:translateY(250px) rotate(540deg) scale(.85);opacity:0}
 }
 
 .boxer{
@@ -188,9 +236,9 @@ button:hover{filter:brightness(1.08)}
   --ty:0px;
   --rot:0deg;
   transform:translate(var(--tx),var(--ty)) rotate(var(--rot));
-  transition:transform .26s cubic-bezier(.22,.8,.36,1),opacity .25s ease;
+  transition:transform .32s cubic-bezier(.22,.8,.36,1),opacity .25s ease;
 }
-.boxer:not(.down) .b-body{animation:guardBob 1.7s ease-in-out infinite}
+.boxer:not(.down):not(.winner-lap) .b-body{animation:guardBob 1.7s ease-in-out infinite}
 @keyframes guardBob{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-4px)}
@@ -199,8 +247,8 @@ button:hover{filter:brightness(1.08)}
 .boxer.alb.lunge{--tx:115px;--ty:-5px}
 .boxer.negru.lunge{--tx:-115px;--ty:-5px}
 
-.boxer.alb.hit{animation:bHitAlb .34s ease}
-.boxer.negru.hit{animation:bHitNegru .34s ease}
+.boxer.alb.hit{animation:bHitAlb .36s ease}
+.boxer.negru.hit{animation:bHitNegru .36s ease}
 @keyframes bHitAlb{
   0%{transform:translate(var(--tx),0) rotate(0deg)}
   40%{transform:translate(calc(var(--tx) - 22px),3px) rotate(-9deg)}
@@ -214,6 +262,34 @@ button:hover{filter:brightness(1.08)}
 
 .boxer.alb.down{--tx:-24px;--ty:28px;--rot:-80deg;opacity:.82}
 .boxer.negru.down{--tx:24px;--ty:28px;--rot:80deg;opacity:.82}
+
+/* SĂRITURI DE BUCURIE + OCOLUL RINGULUI PENTRU CÂȘTIGĂTOR */
+.boxer.alb.winner-lap{
+  z-index:8;
+  animation:lapAlb 3.8s ease-in-out forwards;
+}
+.boxer.negru.winner-lap{
+  z-index:8;
+  animation:lapNegru 3.8s ease-in-out forwards;
+}
+@keyframes lapAlb{
+  0%{transform:translate(0,0) scale(1)}
+  15%{transform:translate(0,-22px) scale(1.08)}
+  30%{transform:translate(230px,-28px) scale(1.06)}
+  50%{transform:translate(230,22px) scale(1.08)}
+  72%{transform:translate(-18px,20px) scale(1.06)}
+  86%{transform:translate(0,-18px) scale(1.08)}
+  100%{transform:translate(0,0) scale(1)}
+}
+@keyframes lapNegru{
+  0%{transform:translate(0,0) scale(1)}
+  15%{transform:translate(0,-22px) scale(1.08)}
+  30%{transform:translate(-230px,-28px) scale(1.06)}
+  50%{transform:translate(-230,22px) scale(1.08)}
+  72%{transform:translate(18px,20px) scale(1.06)}
+  86%{transform:translate(0,-18px) scale(1.08)}
+  100%{transform:translate(0,0) scale(1)}
+}
 
 .ko-tag{
   position:absolute;
@@ -229,6 +305,21 @@ button:hover{filter:brightness(1.08)}
   box-shadow:0 0 14px rgba(239,68,68,.8);
 }
 .boxer.down .ko-tag{display:block}
+
+.win-tag{
+  position:absolute;
+  top:-10px;
+  padding:2px 10px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  color:#150f03;
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.06em;
+  display:none;
+  box-shadow:0 0 16px rgba(255,209,102,.85);
+}
+.boxer.winner-lap .win-tag{display:block}
 
 /* LACRIMI DE SUPĂRARE CÂND ESTE LA PĂMÂNT */
 .tears-wrap{
@@ -308,7 +399,7 @@ button:hover{filter:brightness(1.08)}
   font-size:13px;
   letter-spacing:.08em;
 }
-.move-status{font-size:11.5px;color:#fde68a;font-weight:700;text-align:center;max-width:175px}
+.move-status{font-size:11.5px;color:#fde68a;font-weight:700;text-align:center;max-width:190px}
 
 /* ZONE PUBLIC (POZĂ PROFIL / OMULEȚI) */
 .vip-zone{
@@ -447,7 +538,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
     </div>
 
     <div class="box">
-      <h2>Luptători (Alb vs. Negru)</h2>
+      <h2>Luptători & Rundă</h2>
       <div class="row">
         <div>
           <label for="inAlb">Nume Luptător ALB</label>
@@ -460,15 +551,30 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
       </div>
       <div class="row">
         <div>
+          <label for="inRound">Număr Rundă</label>
+          <input id="inRound" type="number" min="1" step="1" value="1">
+        </div>
+        <div>
           <label for="inKoGap">Prag cădere (diferență pct)</label>
           <input id="inKoGap" type="number" min="100" step="100" value="3000">
         </div>
+      </div>
+      <div class="row">
         <div>
           <label for="inScale">Scalare scenă (<span id="vScale">100%</span>)</label>
           <input id="inScale" type="range" min="0.5" max="1.6" step="0.05" value="1">
         </div>
+        <div>
+          <label for="inAudioMode">Mod Audio</label>
+          <select id="inAudioMode">
+            <option value="full" selected>Sunete + Voce RO</option>
+            <option value="sfx">Doar Gong & Victorie</option>
+            <option value="off">Oprit (Mute)</option>
+          </select>
+        </div>
       </div>
       <div class="btns">
+        <button class="pri" id="bStartRound">🔔 Gong / Începe Runda</button>
         <button id="bStandUp">↑ Ridică luptătorii</button>
         <button id="bResetRound">↻ Reset rundă & scor</button>
         <button id="bResetKo">Reset KO live</button>
@@ -487,32 +593,33 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
       <div class="btns">
         <button class="pri" id="bWsOn">Conectează</button>
         <button id="bWsOff">Deconectează</button>
+        <button id="bAudioTest">🔊 Test Audio</button>
       </div>
     </div>
 
     <div class="box">
       <h2>Simulator (Test fără Live)</h2>
-      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mu)">Share = <b>+1.000</b> • Cadou = <b>+2.000</b> • Tapurile aruncă nick-ul din mănuși spre <b>alb</b> / <b>negru</b>.</p>
+      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mu)">Share = <b>+1.000</b> • Cadou = <b>+1.500</b> • Tapurile zboară din <b>Alb</b> spre <b>Negru</b> sau invers.</p>
       <div class="row">
         <div>
           <label for="simUser">Nickname</label>
-          <input id="simUser" value="user_negru">
+          <input id="simUser" value="user_alb">
         </div>
         <div>
           <label for="simSide">Tabără</label>
           <select id="simSide">
-            <option value="alb">Alb</option>
-            <option value="negru" selected>Negru</option>
+            <option value="alb" selected>Alb</option>
+            <option value="negru">Negru</option>
           </select>
         </div>
       </div>
       <label for="simAvatar">URL Poză profil (opțional)</label>
       <input id="simAvatar" placeholder="https://... (gol = omuleț)">
       <div class="btns">
-        <button class="pri" id="bSimLike">♥ Tapuri (+10)</button>
-        <button class="pri" id="bSimManyLikes">♥ Rafală Tapuri (+25)</button>
+        <button class="pri" id="bSimLike">♥ Tapuri (+25)</button>
+        <button class="pri" id="bSimAvalanche">🥊 Avalanșă (+500)</button>
         <button class="pri" id="bSimShare">↗ Share (+1.000)</button>
-        <button class="pri" id="bSimGift">🥂 Cadou (+2.000)</button>
+        <button class="pri" id="bSimGift">🥂 Cadou (+1.500)</button>
         <button id="bSimChatAlb">Chat „alb”</button>
         <button id="bSimChatNegru">Chat „negru”</button>
       </div>
@@ -524,17 +631,24 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
   <main class="stage-wrap">
     <div class="stage-top">
       <div class="score-bar">
+        <span class="pill warn" id="topRound">Runda 1</span>
         <span class="sc-alb" id="topAlb">Luptător Alb: 0</span>
+        <span class="sup-pill" id="supAlb">0 susținători</span>
         <span>•</span>
         <span class="sc-negru" id="topNegru">Luptător Negru: 0</span>
+        <span class="sup-pill" id="supNegru">0 susținători</span>
       </div>
       <div class="stage-actions">
+        <button type="button" id="bTopAudio">🔊 Audio</button>
         <button type="button" id="bFullScreen">⛶ Full Screen</button>
         <button type="button" id="bPopup">❐ Pop-up Fereastră</button>
       </div>
     </div>
 
     <div class="stage-viewport" id="stageViewport">
+      <div class="hint-banner" id="hintBanner">↗ Share = +1.000 puncte • 🥂 Cadou = +1.500 puncte — Oferă share pentru a câștiga!</div>
+      <div class="milestone-toast" id="milestoneToast">🏆 1.000 puncte atinse!</div>
+
       <div class="arena" id="arenaBox">
         <!-- RING -->
         <section class="ring-zone">
@@ -548,6 +662,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
             <!-- BOXER ALB -->
             <div class="boxer alb" id="fAlb">
               <span class="ko-tag">LA PODEA</span>
+              <span class="win-tag">ÎNVINGĂTOR</span>
               <div class="tears-wrap" aria-hidden="true">
                 <span class="tear t1">💧</span>
                 <span class="tear t2">💧</span>
@@ -581,6 +696,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
             <!-- BOXER NEGRU -->
             <div class="boxer negru" id="fNegru">
               <span class="ko-tag">LA PODEA</span>
+              <span class="win-tag">ÎNVINGĂTOR</span>
               <div class="tears-wrap" aria-hidden="true">
                 <span class="tear t1">💧</span>
                 <span class="tear t2">💧</span>
@@ -611,7 +727,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
         <!-- MASA VIP CU ȘAMPANIE -->
         <section class="vip-zone">
           <div class="zone-title">
-            <span>🥂 MASA VIP CU ȘAMPANIE (Cadouri • +2.000 forță)</span>
+            <span>🥂 MASA VIP CU ȘAMPANIE (Cadouri • +1.500 forță)</span>
             <span id="cntVip">0</span>
           </div>
           <div class="crowd" id="vipList"></div>
@@ -659,8 +775,10 @@ const LS_KEY = 'arena_stelelor_v1';
 const state = {
   albName: 'Luptător Alb',
   negruName: 'Luptător Negru',
+  round: 1,
   koGap: 3000,
   scale: 1,
+  audioMode: 'full', // 'full' | 'sfx' | 'off'
   albScore: 0,
   negruScore: 0,
   albKo: 0,
@@ -669,7 +787,7 @@ const state = {
   manualKnockdown: null,
   wsUrl: 'ws://localhost:21213/',
   wsAuto: false,
-  spectators: {}
+  spectators: {} // nick -> { nick, side, avatar, likes, shares, gifts, points, lastMilestone, tier }
 };
 
 function loadSaved() {
@@ -677,8 +795,10 @@ function loadSaved() {
     const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
     if (saved.albName) state.albName = saved.albName;
     if (saved.negruName) state.negruName = saved.negruName;
+    if (saved.round) state.round = Math.max(1, Number(saved.round) || 1);
     if (saved.koGap) state.koGap = Number(saved.koGap) || 3000;
     if (saved.scale) state.scale = Math.max(0.5, Math.min(1.6, Number(saved.scale) || 1));
+    if (saved.audioMode) state.audioMode = saved.audioMode;
     if (typeof saved.albKo === 'number') state.albKo = saved.albKo;
     if (typeof saved.negruKo === 'number') state.negruKo = saved.negruKo;
     if (saved.wsUrl) state.wsUrl = saved.wsUrl;
@@ -692,8 +812,10 @@ function saveState() {
     localStorage.setItem(LS_KEY, JSON.stringify({
       albName: state.albName,
       negruName: state.negruName,
+      round: state.round,
       koGap: state.koGap,
       scale: state.scale,
+      audioMode: state.audioMode,
       albKo: state.albKo,
       negruKo: state.negruKo,
       wsUrl: state.wsUrl,
@@ -714,9 +836,7 @@ function applyScale() {
 window.addEventListener('storage', e => {
   if (e.key === LS_KEY) {
     loadSaved();
-    if ($('#inAlb')) $('#inAlb').value = state.albName;
-    if ($('#inNegru')) $('#inNegru').value = state.negruName;
-    if ($('#inKoGap')) $('#inKoGap').value = state.koGap;
+    syncInputsFromState();
     applyScale();
     renderArena();
   }
@@ -728,46 +848,234 @@ function logMsg(txt) {
   const row = document.createElement('div');
   row.textContent = `[${new Date().toLocaleTimeString('ro-RO')}] ${txt}`;
   box.prepend(row);
-  while (box.children.length > 50) box.lastChild.remove();
+  while (box.children.length > 60) box.lastChild.remove();
 }
 
-function launchNickFromGloves(nick, side, burstCount = 1) {
+/* SISTEM AUDIO: GONG, VICTORIE (~4.5s) & VOCE RO */
+let audioCtx = null;
+let lastSpeechAt = 0;
+let lastCommentaryAt = 0;
+const speechQueue = [];
+let speakingBusy = false;
+
+function ensureAudioCtx() {
+  if (state.audioMode === 'off') return null;
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function playGong() {
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const freqs = [146.83, 220, 293.66, 440];
+  freqs.forEach((f, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(f, now);
+    osc.frequency.exponentialRampToValueAtTime(f * 0.96, now + 2.2);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14 / (idx + 1), now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.3);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 2.35);
+  });
+}
+
+function playWinnerFanfare() {
+  // Limitat la ~4.4 secunde maxim
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const notes = [
+    { f: 523.25, t: 0.0, d: 0.35 },
+    { f: 659.25, t: 0.35, d: 0.35 },
+    { f: 783.99, t: 0.70, d: 0.45 },
+    { f: 1046.50, t: 1.15, d: 1.4 },
+    { f: 783.99, t: 2.65, d: 0.45 },
+    { f: 1046.50, t: 3.15, d: 1.2 }
+  ];
+  notes.forEach(n => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(n.f, now + n.t);
+    gain.gain.setValueAtTime(0.001, now + n.t);
+    gain.gain.linearRampToValueAtTime(0.13, now + n.t + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + n.t);
+    osc.stop(now + n.t + n.d + 0.05);
+  });
+}
+
+function enqueueVoice(text, priority = false) {
+  if (state.audioMode !== 'full') return;
+  if (!('speechSynthesis' in window)) return;
+  const clean = String(text || '').trim();
+  if (!clean) return;
+  if (priority) {
+    speechQueue.unshift(clean);
+  } else if (speechQueue.length < 4) {
+    speechQueue.push(clean);
+  }
+  drainSpeechQueue();
+}
+
+function drainSpeechQueue() {
+  if (speakingBusy || state.audioMode !== 'full' || !('speechSynthesis' in window)) return;
+  const next = speechQueue.shift();
+  if (!next) return;
+  const now = Date.now();
+  const wait = Math.max(0, 1400 - (now - lastSpeechAt));
+  speakingBusy = true;
+  setTimeout(() => {
+    try {
+      const u = new SpeechSynthesisUtterance(next);
+      u.lang = 'ro-RO';
+      u.rate = 1.05;
+      u.onend = () => {
+        lastSpeechAt = Date.now();
+        speakingBusy = false;
+        drainSpeechQueue();
+      };
+      u.onerror = () => {
+        speakingBusy = false;
+        drainSpeechQueue();
+      };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      speakingBusy = false;
+    }
+  }, wait);
+}
+
+function maybeLiveCommentary() {
+  if (state.audioMode !== 'full') return;
+  const now = Date.now();
+  if (now - lastCommentaryAt < 16000) return;
+  lastCommentaryAt = now;
+
+  const all = Object.values(state.spectators);
+  const cAlb = all.filter(s => s.side === 'alb').length;
+  const cNegru = all.filter(s => s.side === 'negru').length;
+
+  const options = [];
+  if (cAlb > 0 || cNegru > 0) {
+    options.push(`Luptătorul ${state.albName} are ${cAlb} susținători, ${state.negruName} are ${cNegru}.`);
+  }
+  if (state.albScore > state.negruScore) {
+    options.push(`Boxerul ${state.negruName} poate pierde. ${state.albName} are șanse de câștig.`);
+    options.push(`Oferă share pentru a câștiga. Share-uiți meciul!`);
+  } else if (state.negruScore > state.albScore) {
+    options.push(`Boxerul ${state.albName} poate pierde. ${state.negruName} are șanse de câștig.`);
+    options.push(`Share-uiți meciul! Oferă share pentru a câștiga.`);
+  } else {
+    options.push(`Oferă share pentru a câștiga. Share-uiți meciul!`);
+  }
+  const line = options[Math.floor(Math.random() * options.length)];
+  enqueueVoice(line, false);
+}
+
+/* HINT LA FIECARE 15 SECUNDE */
+let hintTimer = null;
+let hintFlip = false;
+function showHintBanner() {
+  const b = $('#hintBanner');
+  if (!b) return;
+  hintFlip = !hintFlip;
+  b.textContent = hintFlip
+    ? '↗ Share = +1.000 puncte • 🥂 Cadou = +1.500 puncte — Oferă share pentru a câștiga!'
+    : '🥊 Share-uiți meciul! • 1.000 puncte per user = medalie pe ecran!';
+  b.classList.add('show');
+  setTimeout(() => b.classList.remove('show'), 5200);
+}
+showHintBanner();
+hintTimer = setInterval(showHintBanner, 15000);
+
+/* TOAST PRAGURI DIN 1000 ÎN 1000 PER USER */
+let toastTimer = null;
+function showMilestoneToast(nick, milestone, side) {
+  const t = $('#milestoneToast');
+  if (!t) return;
+  const sideLabel = side === 'negru' ? state.negruName : state.albName;
+  t.textContent = `🏆 ${nick} a atins ${milestone.toLocaleString('ro-RO')} puncte (${sideLabel})!`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  enqueueVoice(`${nick} a atins ${milestone} puncte!`, true);
+}
+
+/* AVALANȘĂ TAPURI DIN MĂNUȘI / TABĂRĂ CU VITEZĂ VIZIBILĂ */
+function launchTapAvalanche(nick, senderSide, count = 1) {
   const wrap = $('#gloveFlyers');
   if (!wrap) return;
-  const targetSide = side === 'negru' ? 'negru' : 'alb';
-  const count = Math.min(8, Math.max(1, burstCount));
-  for (let i = 0; i < count; i++) {
+  // Dacă senderSide este 'alb', pleacă dinspre Alb (stânga) spre Negru (dreapta), și invers
+  const dir = senderSide === 'negru' ? 'from-negru' : 'from-alb';
+  const burst = count >= 200 ? 12 : count >= 20 ? 6 : 2;
+  for (let i = 0; i < burst; i++) {
     const el = document.createElement('div');
-    el.className = `fly-nick to-${targetSide}`;
-    el.textContent = `♥ ${nick}`;
-    const yOff = (Math.random() * 26 - 13).toFixed(0);
-    const yEnd = (Math.random() * 44 - 38).toFixed(0);
-    const dur = (0.9 + Math.random() * 0.45).toFixed(2);
+    el.className = `fly-nick ${dir}`;
+    el.textContent = dir === 'from-alb' ? `🥊 ${nick} ➔` : `⬅ 🥊 ${nick}`;
+    const yOff = (Math.random() * 54 - 27).toFixed(0);
+    const yEnd = (Math.random() * 64 - 32).toFixed(0);
+    const dur = (1.75 + Math.random() * 0.65).toFixed(2); // viteză vizibilă
     el.style.setProperty('--yOff', `${yOff}px`);
     el.style.setProperty('--yEnd', `${yEnd}px`);
     el.style.setProperty('--dur', `${dur}s`);
-    el.style.animationDelay = `${(i * 0.09).toFixed(2)}s`;
+    el.style.animationDelay = `${(i * 0.14).toFixed(2)}s`;
     wrap.appendChild(el);
-    setTimeout(() => el.remove(), 1700);
+    setTimeout(() => el.remove(), 3200);
   }
 }
 
-function launchWinnerConfetti(winnerSide) {
+/* OCOLUL RINGULUI & CONFETTI PENTRU CÂȘTIGĂTOR */
+let winnerLapTimer = null;
+function triggerWinnerCelebration(winnerSide, loserSide) {
   const layer = winnerSide === 'alb' ? $('#confettiAlb') : $('#confettiNegru');
-  if (!layer) return;
-  const colors = winnerSide === 'alb'
-    ? ['#ffffff', '#ffd166', '#ff9f1c', '#93c5fd', '#4ade80']
-    : ['#818cf8', '#c7d2fe', '#ffd166', '#f472b6', '#38bdf8'];
-  for (let i = 0; i < 34; i++) {
-    const p = document.createElement('span');
-    p.className = 'confetti-piece';
-    p.style.left = `${Math.random() * 94}%`;
-    p.style.background = colors[i % colors.length];
-    p.style.setProperty('--dur', `${1.4 + Math.random() * 1.1}s`);
-    p.style.animationDelay = `${Math.random() * 0.35}s`;
-    layer.appendChild(p);
-    setTimeout(() => p.remove(), 2900);
+  if (layer) {
+    const colors = winnerSide === 'alb'
+      ? ['#ffffff', '#ffd166', '#ff9f1c', '#93c5fd', '#4ade80']
+      : ['#818cf8', '#c7d2fe', '#ffd166', '#f472b6', '#38bdf8'];
+    for (let i = 0; i < 42; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = `${Math.random() * 94}%`;
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dur', `${1.6 + Math.random() * 1.1}s`);
+      p.style.animationDelay = `${Math.random() * 0.45}s`;
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 3200);
+    }
   }
+
+  const winEl = winnerSide === 'alb' ? $('#fAlb') : $('#fNegru');
+  const winName = winnerSide === 'alb' ? state.albName : state.negruName;
+  const loseName = loserSide === 'alb' ? state.albName : state.negruName;
+
+  clearTimeout(winnerLapTimer);
+  $('#fAlb').classList.remove('winner-lap');
+  $('#fNegru').classList.remove('winner-lap');
+  if (winEl) {
+    void winEl.offsetWidth;
+    winEl.classList.add('winner-lap');
+    winnerLapTimer = setTimeout(() => {
+      winEl.classList.remove('winner-lap');
+    }, 3900);
+  }
+
+  playWinnerFanfare();
+  enqueueVoice(`${winName} a câștigat! ${loseName} a pierdut runda.`, true);
 }
 
 function extractAvatar(obj) {
@@ -808,6 +1116,15 @@ function resolveSide(nick, explicitSide) {
   return sim === 'negru' ? 'negru' : 'alb';
 }
 
+function checkUserMilestones(sp) {
+  const currentMilestone = Math.floor((sp.points || 0) / 1000) * 1000;
+  if (currentMilestone >= 1000 && currentMilestone > (sp.lastMilestone || 0)) {
+    sp.lastMilestone = currentMilestone;
+    showMilestoneToast(sp.nick, currentMilestone, sp.side);
+    logMsg(`🏆 ${sp.nick} a atins pragul de ${currentMilestone.toLocaleString('ro-RO')} puncte!`);
+  }
+}
+
 let lungeTimer = null;
 function triggerFightMotion(attackerSide, points, label) {
   const atk = attackerSide === 'negru' ? 'negru' : 'alb';
@@ -831,12 +1148,13 @@ function triggerFightMotion(attackerSide, points, label) {
     else state.negruKo += 1;
     state.activeDownSide = downSide;
     saveState();
-    launchWinnerConfetti(winnerSide);
+    triggerWinnerCelebration(winnerSide, downSide);
     const fallenName = downSide === 'alb' ? state.albName : state.negruName;
     const winName = winnerSide === 'alb' ? state.albName : state.negruName;
-    logMsg(`🎉 KO! ${winName} câștigă (confetti) • ${fallenName} este la pământ.`);
+    logMsg(`🎉 KO! ${winName} câștigă (ocolul ringului + confetti) • ${fallenName} a pierdut runda.`);
   } else if (!downSide) {
     state.activeDownSide = null;
+    maybeLiveCommentary();
   }
 
   const elAtk = atk === 'alb' ? $('#fAlb') : $('#fNegru');
@@ -873,6 +1191,8 @@ function getOrCreateSpec(nick, side, lockSide = false, avatar = '') {
       likes: 0,
       shares: 0,
       gifts: 0,
+      points: 0,
+      lastMilestone: 0,
       tier: 'hall'
     };
   } else {
@@ -895,12 +1215,13 @@ function onLike(nick, count = 10, side, avatar = '') {
   const sp = getOrCreateSpec(nick, side, false, avatar);
   const pts = Math.max(1, Number(count) || 1);
   sp.likes += pts;
+  sp.points += pts;
   const atkName = sp.side === 'alb' ? state.albName : state.negruName;
-  const burst = pts >= 15 || sp.likes >= 50 ? 6 : 2;
-  launchNickFromGloves(sp.nick, sp.side, burst);
-  triggerFightMotion(sp.side, pts, `${atkName} avansează (+${pts})!`);
+  launchTapAvalanche(sp.nick, sp.side, pts);
+  checkUserMilestones(sp);
+  triggerFightMotion(sp.side, pts, `${atkName} +${pts} tapuri!`);
   renderArena(sp.nick);
-  logMsg(`♥ ${sp.nick} (+${pts} tapuri) -> ${sp.side.toUpperCase()}`);
+  logMsg(`♥ ${sp.nick} (+${pts} tapuri din ${sp.side.toUpperCase()})`);
 }
 
 function onShare(nick, side, avatar = '') {
@@ -908,7 +1229,9 @@ function onShare(nick, side, avatar = '') {
   sp.shares += 1;
   if (sp.tier === 'hall') sp.tier = 'front';
   const force = 1000;
+  sp.points += force;
   const atkName = sp.side === 'alb' ? state.albName : state.negruName;
+  checkUserMilestones(sp);
   triggerFightMotion(sp.side, force, `↗ ${atkName} +1.000 forță!`);
   renderArena(sp.nick);
   logMsg(`↗ ${sp.nick} a dat Share (+1.000 forță) -> Primul Rând (${atkName})`);
@@ -919,8 +1242,10 @@ function onGift(nick, diamonds = 1, side, avatar = '') {
   const val = Math.max(1, Number(diamonds) || 1);
   sp.gifts += val;
   sp.tier = 'vip';
-  const force = 2000 * val;
+  const force = 1500 * val;
+  sp.points += force;
   const atkName = sp.side === 'alb' ? state.albName : state.negruName;
+  checkUserMilestones(sp);
   triggerFightMotion(sp.side, force, `🥂 ${atkName} +${force.toLocaleString('ro-RO')} forță VIP!`);
   renderArena(sp.nick);
   logMsg(`🥂 ${sp.nick} a trimis cadou (+${force.toLocaleString('ro-RO')} forță) -> MASA VIP ȘAMPANIE (${atkName})`);
@@ -956,6 +1281,7 @@ function renderArena(highlightNick = '') {
   $('#nameNegru').textContent = state.negruName;
   $('#koAlb').textContent = `KO în live: ${state.albKo}`;
   $('#koNegru').textContent = `KO în live: ${state.negruKo}`;
+  $('#topRound').textContent = `Runda ${state.round}`;
   $('#topAlb').textContent = `${state.albName}: ${state.albScore.toLocaleString('ro-RO')}`;
   $('#topNegru').textContent = `${state.negruName}: ${state.negruScore.toLocaleString('ro-RO')}`;
   $('#ptsAlb').textContent = `${state.albScore.toLocaleString('ro-RO')} pct`;
@@ -977,7 +1303,7 @@ function renderArena(highlightNick = '') {
   if (downSide) {
     const fallenName = downSide === 'alb' ? state.albName : state.negruName;
     const winName = downSide === 'alb' ? state.negruName : state.albName;
-    $('#moveStatus').textContent = `🎉 ${winName} câștigă! ${fallenName} a căzut!`;
+    $('#moveStatus').textContent = `🏆 ${winName} câștigă! ${fallenName} a pierdut runda!`;
   }
 
   const vipEl = $('#vipList');
@@ -989,11 +1315,15 @@ function renderArena(highlightNick = '') {
 
   const all = Object.values(state.spectators);
   let cVip = 0, cFront = 0, cHall = 0;
+  let supAlb = 0, supNegru = 0;
 
   all.forEach(sp => {
+    if (sp.side === 'negru') supNegru++;
+    else supAlb++;
+
     const card = document.createElement('div');
     card.className = 'spec-card' + (sp.tier === 'vip' ? ' vip' : sp.tier === 'front' ? ' front' : '') + (sp.nick === highlightNick ? ' pop' : '');
-    const badge = sp.tier === 'vip' ? `🥂 +${(sp.gifts * 2000).toLocaleString('ro-RO')}` : sp.tier === 'front' ? `↗ +${(sp.shares * 1000).toLocaleString('ro-RO')}` : `♥ ${sp.likes}`;
+    const badge = sp.tier === 'vip' ? `🥂 +${(sp.gifts * 1500).toLocaleString('ro-RO')}` : sp.tier === 'front' ? `↗ +${(sp.shares * 1000).toLocaleString('ro-RO')}` : `♥ ${sp.likes}`;
     const sideMark = sp.side === 'alb' ? '⬜' : '⬛';
     card.innerHTML = `${renderSpecVisual(sp)}<span class="sp-nick">${sideMark} ${esc(sp.nick)}</span><span class="sp-meta">${badge}</span>`;
 
@@ -1009,6 +1339,8 @@ function renderArena(highlightNick = '') {
     }
   });
 
+  $('#supAlb').textContent = `${supAlb} susținători`;
+  $('#supNegru').textContent = `${supNegru} susținători`;
   $('#cntVip').textContent = cVip;
   $('#cntFront').textContent = cFront;
   $('#cntHall').textContent = cHall;
@@ -1121,23 +1453,83 @@ if ($('#stageViewport')) {
   }, { passive: false });
 }
 
-/* EVENIMENTE UI */
-if ($('#inAlb')) $('#inAlb').value = state.albName;
-if ($('#inNegru')) $('#inNegru').value = state.negruName;
-if ($('#inKoGap')) $('#inKoGap').value = state.koGap;
-if ($('#wsUrl')) $('#wsUrl').value = state.wsUrl;
-if ($('#wsAuto')) $('#wsAuto').checked = state.wsAuto;
+/* EVENIMENTE UI & AUDIO */
+function syncInputsFromState() {
+  if ($('#inAlb')) $('#inAlb').value = state.albName;
+  if ($('#inNegru')) $('#inNegru').value = state.negruName;
+  if ($('#inRound')) $('#inRound').value = state.round;
+  if ($('#inKoGap')) $('#inKoGap').value = state.koGap;
+  if ($('#inAudioMode')) $('#inAudioMode').value = state.audioMode;
+  if ($('#wsUrl')) $('#wsUrl').value = state.wsUrl;
+  if ($('#wsAuto')) $('#wsAuto').checked = state.wsAuto;
+  updateAudioTopBtn();
+}
+function updateAudioTopBtn() {
+  const btn = $('#bTopAudio');
+  if (!btn) return;
+  btn.textContent = state.audioMode === 'off' ? '🔇 Mute' : state.audioMode === 'sfx' ? '🔔 Sunete' : '🔊 Voce+SFX';
+}
+syncInputsFromState();
+
+if ($('#bTopAudio')) {
+  $('#bTopAudio').onclick = () => {
+    state.audioMode = state.audioMode === 'full' ? 'sfx' : state.audioMode === 'sfx' ? 'off' : 'full';
+    if ($('#inAudioMode')) $('#inAudioMode').value = state.audioMode;
+    saveState();
+    updateAudioTopBtn();
+    if (state.audioMode !== 'off') ensureAudioCtx();
+    logMsg(`Mod audio: ${state.audioMode}`);
+  };
+}
+if ($('#inAudioMode')) {
+  $('#inAudioMode').onchange = e => {
+    state.audioMode = e.target.value;
+    saveState();
+    updateAudioTopBtn();
+    if (state.audioMode !== 'off') ensureAudioCtx();
+  };
+}
+if ($('#bAudioTest')) {
+  $('#bAudioTest').onclick = () => {
+    if (state.audioMode === 'off') {
+      state.audioMode = 'full';
+      if ($('#inAudioMode')) $('#inAudioMode').value = 'full';
+      saveState();
+      updateAudioTopBtn();
+    }
+    ensureAudioCtx();
+    playGong();
+    enqueueVoice(`Începe runda ${state.round}. Oferă share pentru a câștiga!`, true);
+    logMsg('🔊 Test audio pornit (Gong + Voce RO).');
+  };
+}
+if ($('#bStartRound')) {
+  $('#bStartRound').onclick = () => {
+    if (state.audioMode === 'off') {
+      state.audioMode = 'full';
+      if ($('#inAudioMode')) $('#inAudioMode').value = 'full';
+      saveState();
+      updateAudioTopBtn();
+    }
+    ensureAudioCtx();
+    playGong();
+    enqueueVoice(`Începe runda ${state.round}! Share-uiți meciul!`, true);
+    $('#moveStatus').textContent = `Runda ${state.round} — LUPTĂ!`;
+    logMsg(`🔔 Gong! Începe runda ${state.round}.`);
+  };
+}
 
 if ($('#inAlb')) $('#inAlb').oninput = e => { state.albName = e.target.value || 'Luptător Alb'; saveState(); renderArena(); };
 if ($('#inNegru')) $('#inNegru').oninput = e => { state.negruName = e.target.value || 'Luptător Negru'; saveState(); renderArena(); };
+if ($('#inRound')) $('#inRound').oninput = e => { state.round = Math.max(1, Number(e.target.value) || 1); saveState(); renderArena(); };
 if ($('#inKoGap')) $('#inKoGap').oninput = e => { state.koGap = Math.max(100, Number(e.target.value) || 3000); saveState(); renderArena(); };
 if ($('#wsAuto')) $('#wsAuto').onchange = e => { state.wsAuto = e.target.checked; saveState(); };
 
 if ($('#bWsOn')) $('#bWsOn').onclick = connectWs;
 if ($('#bWsOff')) $('#bWsOff').onclick = disconnectWs;
 
-if ($('#bSimLike')) $('#bSimLike').onclick = () => onLike($('#simUser').value, 10, $('#simSide').value, $('#simAvatar').value.trim());
-if ($('#bSimManyLikes')) $('#bSimManyLikes').onclick = () => onLike($('#simUser').value, 25, $('#simSide').value, $('#simAvatar').value.trim());
+if ($('#bSimLike')) $('#bSimLike').onclick = () => onLike($('#simUser').value, 25, $('#simSide').value, $('#simAvatar').value.trim());
+if ($('#bSimAvalanche')) $('#bSimAvalanche').onclick = () => onLike($('#simUser').value, 500, $('#simSide').value, $('#simAvatar').value.trim());
 if ($('#bSimShare')) $('#bSimShare').onclick = () => onShare($('#simUser').value, $('#simSide').value, $('#simAvatar').value.trim());
 if ($('#bSimGift')) $('#bSimGift').onclick = () => onGift($('#simUser').value, 1, $('#simSide').value, $('#simAvatar').value.trim());
 if ($('#bSimChatAlb')) $('#bSimChatAlb').onclick = () => onChat($('#simUser').value, 'alb', 'alb', $('#simAvatar').value.trim());
@@ -1147,6 +1539,8 @@ if ($('#bStandUp')) {
   $('#bStandUp').onclick = () => {
     state.manualKnockdown = null;
     state.activeDownSide = null;
+    $('#fAlb').classList.remove('winner-lap');
+    $('#fNegru').classList.remove('winner-lap');
     if (Math.abs(state.albScore - state.negruScore) >= state.koGap) {
       state.albScore = 0;
       state.negruScore = 0;
@@ -1174,9 +1568,16 @@ if ($('#bResetRound')) {
     state.manualKnockdown = null;
     state.activeDownSide = null;
     state.spectators = {};
-    $('#moveStatus').textContent = 'În gardă';
+    state.round += 1;
+    if ($('#inRound')) $('#inRound').value = state.round;
+    saveState();
+    $('#fAlb').classList.remove('winner-lap');
+    $('#fNegru').classList.remove('winner-lap');
+    $('#moveStatus').textContent = `Runda ${state.round} — În gardă`;
+    playGong();
+    enqueueVoice(`Începe runda ${state.round}. Oferă share pentru a câștiga!`, true);
     renderArena();
-    logMsg('Rundă și sală resetate (KO-urile pe live s-au păstrat).');
+    logMsg(`Rundă nouă (${state.round}) pornită.`);
   };
 }
 
