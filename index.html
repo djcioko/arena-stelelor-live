@@ -6,7 +6,7 @@
 <title>Arena Stelelor: Alb vs. Negru</title>
 <style>
 :root{
-  --bg:#080611;
+  --bg:#070510;
   --pn:#120e24;
   --pn2:#1a1433;
   --bd:#2c244d;
@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
-.app{display:grid;grid-template-columns:minmax(320px,410px) 1fr;height:100vh;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(310px,390px) 1fr;height:100vh;overflow:hidden}
 .panel{background:var(--pn);border-right:1px solid var(--bd);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .hdr h1{margin:0;font-size:15px;letter-spacing:.06em;background:linear-gradient(90deg,#ffffff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -44,85 +44,91 @@ button{border-radius:8px;padding:8px 11px;font:inherit;font-size:12px;font-weigh
 button.pri{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#171005;border:0}
 button:hover{filter:brightness(1.08)}
 
-.log{max-height:150px;overflow-y:auto;background:#0b0816;border:1px solid #261f42;border-radius:8px;padding:8px;font-size:11px;color:var(--mu);margin-top:8px}
+.log{max-height:140px;overflow-y:auto;background:#0b0816;border:1px solid #261f42;border-radius:8px;padding:8px;font-size:11px;color:var(--mu);margin-top:8px}
 .log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 
-/* SCENA ARENA */
-.stage-wrap{position:relative;display:flex;flex-direction:column;height:100vh;background:radial-gradient(circle at 50% 15%,#221647 0%,#090613 68%);overflow:hidden}
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(10,7,20,.65);backdrop-filter:blur(6px);z-index:5}
+/* SCENĂ ARENĂ */
+.stage-wrap{position:relative;display:flex;flex-direction:column;height:100vh;background:radial-gradient(ellipse at 50% 0%,#2b195c 0%,#0b0718 58%,#05030b 100%);overflow:hidden}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(10,7,20,.72);backdrop-filter:blur(6px);z-index:5}
 .score-bar{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px}
 .sc-alb{color:#ffffff}
 .sc-negru{color:#a5b4fc}
 
-.arena{position:relative;flex:1;min-height:0;display:grid;grid-template-rows:1.2fr auto auto auto;gap:8px;padding:12px 16px 14px;overflow:hidden}
+.arena{position:relative;flex:1;min-height:0;display:grid;grid-template-rows:1.25fr auto auto auto;gap:8px;padding:10px 16px 12px;overflow:hidden}
 
-/* RING BOX / KARATE */
-.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:190px}
+/* RING BOX CU CORZI & REFLECTOARE */
+.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:195px}
 .ring{
   position:relative;
-  width:min(820px,100%);
+  width:min(860px,100%);
   height:100%;
-  min-height:180px;
-  border-radius:18px;
-  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),rgba(12,9,26,.92) 72%);
-  border:2px solid rgba(255,255,255,.22);
-  box-shadow:0 0 36px rgba(99,102,241,.18),inset 0 0 28px rgba(0,0,0,.65);
+  min-height:185px;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,255,255,.11),rgba(24,18,52,.88) 65%,rgba(9,6,20,.96) 100%);
+  border:2px solid rgba(255,255,255,.26);
+  box-shadow:0 0 42px rgba(99,102,241,.22),inset 0 0 36px rgba(0,0,0,.75);
   display:grid;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
-  padding:12px 18px;
+  padding:12px 20px;
   gap:10px;
   overflow:hidden;
 }
-.ring::before{
-  content:"";
+.ring-ropes{
   position:absolute;
-  inset:8px;
-  border:1px dashed rgba(255,209,102,.28);
-  border-radius:13px;
+  inset:7px;
+  border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 0 0 5px rgba(255,209,102,.08);
   pointer-events:none;
 }
+.ring-flash{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,209,102,.28),transparent 70%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+.ring.impact .ring-flash{opacity:1}
 
-.fighter{
+.boxer{
   position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:4px;
   z-index:2;
   --tx:0px;
-  --rot:0deg;
   --ty:0px;
+  --rot:0deg;
   transform:translate(var(--tx),var(--ty)) rotate(var(--rot));
   transition:transform .28s cubic-bezier(.22,.8,.36,1),opacity .25s ease;
 }
+.boxer.alb.lunge{--tx:105px;--ty:-4px}
+.boxer.negru.lunge{--tx:-105px;--ty:-4px}
 
-/* MIȘCARE SPRE ADVERSAR */
-.fighter.alb.lunge{--tx:95px;--ty:-4px}
-.fighter.negru.lunge{--tx:-95px;--ty:-4px}
-
-/* IMPACT / LOVITURĂ PRIMITĂ */
-.fighter.alb.hit{animation:hitAlb .32s ease}
-.fighter.negru.hit{animation:hitNegru .32s ease}
-@keyframes hitAlb{
+.boxer.alb.hit{animation:bHitAlb .32s ease}
+.boxer.negru.hit{animation:bHitNegru .32s ease}
+@keyframes bHitAlb{
   0%{transform:translate(var(--tx),0) rotate(0deg)}
-  40%{transform:translate(calc(var(--tx) - 18px),2px) rotate(-7deg)}
+  40%{transform:translate(calc(var(--tx) - 20px),2px) rotate(-8deg)}
   100%{transform:translate(var(--tx),0) rotate(0deg)}
 }
-@keyframes hitNegru{
+@keyframes bHitNegru{
   0%{transform:translate(var(--tx),0) rotate(0deg)}
-  40%{transform:translate(calc(var(--tx) + 18px),2px) rotate(7deg)}
+  40%{transform:translate(calc(var(--tx) + 20px),2px) rotate(8deg)}
   100%{transform:translate(var(--tx),0) rotate(0deg)}
 }
 
-/* CĂDERE LA PODEA (KNOCKDOWN) */
-.fighter.alb.down{--tx:-24px;--ty:26px;--rot:-78deg;opacity:.75}
-.fighter.negru.down{--tx:24px;--ty:26px;--rot:78deg;opacity:.75}
+.boxer.alb.down{--tx:-22px;--ty:28px;--rot:-80deg;opacity:.72}
+.boxer.negru.down{--tx:22px;--ty:28px;--rot:80deg;opacity:.72}
 
 .ko-tag{
   position:absolute;
-  top:-10px;
+  top:-8px;
   padding:2px 8px;
   border-radius:999px;
   background:#ef4444;
@@ -131,133 +137,110 @@ button:hover{filter:brightness(1.08)}
   font-weight:900;
   letter-spacing:.06em;
   display:none;
-  box-shadow:0 0 12px rgba(239,68,68,.7);
+  box-shadow:0 0 12px rgba(239,68,68,.75);
 }
-.fighter.down .ko-tag{display:block}
+.boxer.down .ko-tag{display:block}
 
-.f-name{
-  padding:4px 10px;
-  border-radius:99px;
-  font-size:12.5px;
+.b-name{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.03em;
-  max-width:175px;
+  max-width:170px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.fighter.alb .f-name{background:#ffffff;color:#111322;box-shadow:0 0 14px rgba(255,255,255,.45)}
-.fighter.negru .f-name{background:#121024;color:#e0e7ff;border:1px solid #818cf8;box-shadow:0 0 14px rgba(129,140,248,.45)}
+.boxer.alb .b-name{background:#ffffff;color:#111322;box-shadow:0 0 14px rgba(255,255,255,.4)}
+.boxer.negru .b-name{background:#121024;color:#e0e7ff;border:1px solid #818cf8;box-shadow:0 0 14px rgba(129,140,248,.45)}
 
-.f-avatar{
-  width:66px;
-  height:66px;
-  border-radius:16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:30px;
-  font-weight:900;
-  user-select:none;
-}
-.fighter.alb .f-avatar{
-  background:linear-gradient(160deg,#ffffff,#cbd5e1);
-  color:#0f172a;
-  border:2px solid #ffffff;
-  box-shadow:0 6px 20px rgba(255,255,255,.22);
-}
-.fighter.negru .f-avatar{
-  background:linear-gradient(160deg,#1e1b38,#090714);
-  color:#c7d2fe;
-  border:2px solid #6366f1;
-  box-shadow:0 6px 20px rgba(99,102,241,.28);
-}
-
-.hp-wrap{width:130px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.b-svg{width:84px;height:84px;overflow:visible;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.hp-wrap{width:126px;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .hp-fill{height:100%;width:100%;transition:width .25s ease}
-.fighter.alb .hp-fill{background:#ffffff}
-.fighter.negru .hp-fill{background:#818cf8}
-.f-pts{font-size:11px;color:var(--mu);font-weight:700}
+.boxer.alb .hp-fill{background:#ffffff}
+.boxer.negru .hp-fill{background:#818cf8}
+.b-pts{font-size:11px;color:var(--mu);font-weight:700}
 
-.vs-box{
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:6px;
-}
+.vs-box{z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px}
 .vs-badge{
-  padding:6px 10px;
+  padding:5px 10px;
   border-radius:999px;
-  background:rgba(255,209,102,.14);
-  border:1px solid rgba(255,209,102,.45);
+  background:rgba(255,209,102,.15);
+  border:1px solid rgba(255,209,102,.5);
   color:var(--gold);
   font-weight:900;
   font-size:12px;
   letter-spacing:.08em;
 }
-.move-status{
-  font-size:11px;
-  color:#fde68a;
-  font-weight:700;
-  text-align:center;
-  max-width:150px;
-}
+.move-status{font-size:11px;color:#fde68a;font-weight:700;text-align:center;max-width:155px}
 
-/* MASA VIP CU ȘAMPANIE (CADOURI) */
+/* ZONE PUBLIC (OMULEȚI) */
 .vip-zone{
-  background:linear-gradient(90deg,rgba(255,209,102,.12),rgba(255,159,28,.2),rgba(255,209,102,.12));
+  background:linear-gradient(90deg,rgba(255,209,102,.12),rgba(255,159,28,.22),rgba(255,209,102,.12));
   border:1px solid rgba(255,209,102,.55);
   border-radius:12px;
-  padding:8px 12px;
-  box-shadow:0 0 18px rgba(255,209,102,.14);
+  padding:7px 12px;
 }
-.zone-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.vip-zone .zone-title{color:var(--gold)}
 .front-zone{
   background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.15);
   border-radius:12px;
-  padding:8px 12px;
+  padding:7px 12px;
 }
-.front-zone .zone-title{color:#e2e8f0}
 .hall-zone{
   background:rgba(15,11,28,.85);
-  border:1px solid rgba(157,149,196,.2);
+  border:1px solid rgba(157,149,196,.22);
   border-radius:12px;
-  padding:8px 12px;
-  max-height:135px;
+  padding:7px 12px;
+  max-height:132px;
   overflow-y:auto;
 }
+.zone-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.vip-zone .zone-title{color:var(--gold)}
+.front-zone .zone-title{color:#e2e8f0}
 .hall-zone .zone-title{color:var(--mu)}
 
-.crowd{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
-.spec{
+.crowd{display:flex;flex-wrap:wrap;gap:8px;min-height:42px;align-items:flex-end}
+
+/* OMULEȚ SPECTATOR */
+.omulet{
   display:inline-flex;
+  flex-direction:column;
   align-items:center;
-  gap:5px;
-  padding:4px 8px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:700;
-  background:#16112b;
-  border:1px solid #322959;
-  color:var(--tx);
+  gap:2px;
+  padding:4px 7px;
+  border-radius:10px;
+  background:#151029;
+  border:1px solid #302757;
+  min-width:58px;
   transition:transform .2s ease;
 }
-.spec.pop{animation:sPop .35s ease}
-@keyframes sPop{0%{transform:scale(.75)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-.spec.vip{
-  background:linear-gradient(90deg,rgba(255,209,102,.24),rgba(255,159,28,.24));
+.omulet.pop{animation:oJump .4s ease}
+@keyframes oJump{
+  0%{transform:translateY(0) scale(.9)}
+  45%{transform:translateY(-8px) scale(1.08)}
+  100%{transform:translateY(0) scale(1)}
+}
+.omulet.vip{
+  background:linear-gradient(180deg,rgba(255,209,102,.24),rgba(255,159,28,.14));
   border-color:var(--gold);
-  color:#fff3c4;
-  box-shadow:0 0 10px rgba(255,209,102,.28);
+  box-shadow:0 0 12px rgba(255,209,102,.25);
 }
-.spec.front{
+.omulet.front{
   border-color:#93c5fd;
-  background:rgba(59,130,246,.16);
+  background:rgba(59,130,246,.14);
 }
-.spec .tag{font-size:10px;opacity:.85}
+.om-svg{width:28px;height:28px;overflow:visible}
+.om-nick{
+  font-size:10.5px;
+  font-weight:700;
+  max-width:86px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--tx);
+}
+.om-meta{font-size:9.5px;color:var(--mu);font-weight:700}
 
 @media(max-width:960px){
   .app{grid-template-columns:1fr;height:auto;overflow:auto}
@@ -318,7 +301,7 @@ button:hover{filter:brightness(1.08)}
 
     <div class="box">
       <h2>Simulator (Test fără Live)</h2>
-      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mu)">În chat, cine scrie <b>alb</b> merge la Alb, cine scrie <b>negru</b> merge la Negru. Sau alege tabăra mai jos:</p>
+      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mu)">În chat, cine scrie <b>alb</b> merge la Alb, cine scrie <b>negru</b> merge la Negru.</p>
       <div class="row">
         <div>
           <label for="simUser">Nickname</label>
@@ -357,13 +340,26 @@ button:hover{filter:brightness(1.08)}
     <div class="arena">
       <!-- RING -->
       <section class="ring-zone">
-        <div class="ring">
-          <div class="fighter alb" id="fAlb">
+        <div class="ring" id="ringBox">
+          <div class="ring-ropes"></div>
+          <div class="ring-flash"></div>
+
+          <!-- BOXER ALB -->
+          <div class="boxer alb" id="fAlb">
             <span class="ko-tag">LA PODEA</span>
-            <div class="f-name" id="nameAlb">Luptător Alb</div>
-            <div class="f-avatar">🥋</div>
+            <div class="b-name" id="nameAlb">Luptător Alb</div>
+            <svg class="b-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <ellipse cx="50" cy="90" rx="24" ry="6" fill="rgba(255,255,255,.16)"/>
+              <rect x="38" y="64" width="9" height="22" rx="4" fill="#e2e8f0"/>
+              <rect x="53" y="64" width="9" height="22" rx="4" fill="#cbd5e1"/>
+              <rect x="34" y="38" width="32" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="50" cy="24" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+              <circle cx="54" cy="23" r="1.6" fill="#111827"/>
+              <circle cx="64" cy="48" r="8.5" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <circle cx="52" cy="54" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+            </svg>
             <div class="hp-wrap"><div class="hp-fill" id="hpAlb"></div></div>
-            <div class="f-pts" id="ptsAlb">0 pct</div>
+            <div class="b-pts" id="ptsAlb">0 pct</div>
           </div>
 
           <div class="vs-box">
@@ -371,12 +367,22 @@ button:hover{filter:brightness(1.08)}
             <div class="move-status" id="moveStatus">În gardă</div>
           </div>
 
-          <div class="fighter negru" id="fNegru">
+          <!-- BOXER NEGRU -->
+          <div class="boxer negru" id="fNegru">
             <span class="ko-tag">LA PODEA</span>
-            <div class="f-name" id="nameNegru">Luptător Negru</div>
-            <div class="f-avatar">🥊</div>
+            <div class="b-name" id="nameNegru">Luptător Negru</div>
+            <svg class="b-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <ellipse cx="50" cy="90" rx="24" ry="6" fill="rgba(129,140,248,.2)"/>
+              <rect x="38" y="64" width="9" height="22" rx="4" fill="#312e81"/>
+              <rect x="53" y="64" width="9" height="22" rx="4" fill="#1e1b4b"/>
+              <rect x="34" y="38" width="32" height="30" rx="8" fill="#1e1b38" stroke="#818cf8" stroke-width="2"/>
+              <circle cx="50" cy="24" r="11" fill="#d6b48a" stroke="#78350f" stroke-width="1.5"/>
+              <circle cx="46" cy="23" r="1.6" fill="#111827"/>
+              <circle cx="36" cy="48" r="8.5" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+              <circle cx="48" cy="54" r="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            </svg>
             <div class="hp-wrap"><div class="hp-fill" id="hpNegru"></div></div>
-            <div class="f-pts" id="ptsNegru">0 pct</div>
+            <div class="b-pts" id="ptsNegru">0 pct</div>
           </div>
         </div>
       </section>
@@ -424,7 +430,7 @@ const state = {
   koGap: 150,
   albScore: 0,
   negruScore: 0,
-  manualKnockdown: null, // 'alb' | 'negru' | null
+  manualKnockdown: null,
   wsUrl: 'ws://localhost:21213/',
   wsAuto: false,
   spectators: {}
@@ -487,7 +493,6 @@ function triggerFightMotion(attackerSide, points, label) {
   if (atk === 'alb') state.albScore += points;
   else state.negruScore += points;
 
-  // Dacă un luptător era căzut și tabăra lui recuperează diferența, se ridică automat
   const diff = state.albScore - state.negruScore;
   if (Math.abs(diff) < state.koGap) {
     state.manualKnockdown = null;
@@ -495,19 +500,23 @@ function triggerFightMotion(attackerSide, points, label) {
 
   const elAtk = atk === 'alb' ? $('#fAlb') : $('#fNegru');
   const elDef = def === 'alb' ? $('#fAlb') : $('#fNegru');
+  const ring = $('#ringBox');
 
   clearTimeout(lungeTimer);
   $('#fAlb').classList.remove('lunge', 'hit');
   $('#fNegru').classList.remove('lunge', 'hit');
+  ring.classList.remove('impact');
   void elAtk.offsetWidth;
 
   elAtk.classList.add('lunge');
   elDef.classList.add('hit');
+  ring.classList.add('impact');
   $('#moveStatus').textContent = label;
 
   lungeTimer = setTimeout(() => {
     $('#fAlb').classList.remove('lunge', 'hit');
     $('#fNegru').classList.remove('lunge', 'hit');
+    ring.classList.remove('impact');
     $('#moveStatus').textContent = 'În gardă';
   }, 550);
 }
@@ -536,7 +545,7 @@ function onChat(nick, text, explicitSide) {
   const sp = getOrCreateSpec(nick, detected, true);
   if ($('#simSide')) $('#simSide').value = detected;
   renderArena(sp.nick);
-  logMsg(`💬 ${sp.nick} a ales tabăra ${detected.toUpperCase()} (${detected === 'alb' ? state.albName : state.negruName})`);
+  logMsg(`💬 ${sp.nick} a ales tabăra ${detected.toUpperCase()}`);
 }
 
 function onLike(nick, count = 10, side) {
@@ -570,6 +579,21 @@ function onGift(nick, diamonds = 1, side) {
   logMsg(`🥂 ${sp.nick} a trimis cadou -> MASA VIP ȘAMPANIE (${atkName})`);
 }
 
+function renderOmSwg(sp) {
+  const shirt = sp.side === 'alb' ? '#ffffff' : '#818cf8';
+  const stroke = sp.side === 'alb' ? '#cbd5e1' : '#312e81';
+  const extra = sp.tier === 'vip'
+    ? '<circle cx="24" cy="14" r="3" fill="#ffd166"/>'
+    : sp.tier === 'front'
+      ? '<circle cx="24" cy="12" r="2.2" fill="#93c5fd"/>'
+      : '';
+  return `<svg class="om-svg" viewBox="0 0 30 30" aria-hidden="true">
+    <circle cx="15" cy="7" r="4.3" fill="#fde68a"/>
+    <path d="M8 25v-6a7 7 0 0 1 14 0v6z" fill="${shirt}" stroke="${stroke}" stroke-width="1.2"/>
+    ${extra}
+  </svg>`;
+}
+
 function renderArena(highlightNick = '') {
   $('#nameAlb').textContent = state.albName;
   $('#nameNegru').textContent = state.negruName;
@@ -584,7 +608,6 @@ function renderArena(highlightNick = '') {
   $('#hpAlb').style.width = `${albPct}%`;
   $('#hpNegru').style.width = `${negruPct}%`;
 
-  // Cădere la podea dacă diferența trece de pragul setat
   const gap = state.albScore - state.negruScore;
   let downSide = state.manualKnockdown;
   if (!downSide && gap >= state.koGap) downSide = 'negru';
@@ -608,20 +631,19 @@ function renderArena(highlightNick = '') {
   let cVip = 0, cFront = 0, cHall = 0;
 
   all.forEach(sp => {
-    const chip = document.createElement('div');
-    chip.className = 'spec' + (sp.tier === 'vip' ? ' vip' : sp.tier === 'front' ? ' front' : '') + (sp.nick === highlightNick ? ' pop' : '');
+    const card = document.createElement('div');
+    card.className = 'omulet' + (sp.tier === 'vip' ? ' vip' : sp.tier === 'front' ? ' front' : '') + (sp.nick === highlightNick ? ' pop' : '');
     const badge = sp.tier === 'vip' ? '🥂 VIP' : sp.tier === 'front' ? `↗ ${sp.shares}` : `♥ ${sp.likes}`;
-    const mark = sp.side === 'alb' ? '⬜ ALB' : '⬛ NEGRU';
-    chip.innerHTML = `<span>${mark}</span><span>${esc(sp.nick)}</span><span class="tag">${badge}</span>`;
+    card.innerHTML = `${renderOmSwg(sp)}<span class="om-nick">${esc(sp.nick)}</span><span class="om-meta">${badge}</span>`;
 
     if (sp.tier === 'vip') {
-      vipEl.appendChild(chip);
+      vipEl.appendChild(card);
       cVip++;
     } else if (sp.tier === 'front') {
-      frontEl.appendChild(chip);
+      frontEl.appendChild(card);
       cFront++;
     } else {
-      hallEl.appendChild(chip);
+      hallEl.appendChild(card);
       cHall++;
     }
   });
