@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arena Stelelor: Alb vs. Negru</title>
+<title>Arena Stelelor: Alb vs. Negru (v2026.12)</title>
 <style>
 :root{
   --bg:#06040f;
@@ -63,7 +63,7 @@ button:hover{filter:brightness(1.08)}
   width:100%;
   height:100%;
   display:grid;
-  grid-template-rows:1.45fr auto auto auto;
+  grid-template-rows:1.5fr auto auto auto;
   gap:8px;
   transform-origin:center center;
   transition:transform .08s ease-out;
@@ -78,13 +78,13 @@ button:hover{filter:brightness(1.08)}
   gap:8px;
   padding:8px 12px;
   border-radius:14px;
-  background:rgba(12,9,26,.88);
-  border:1.5px solid rgba(255,209,102,.45);
-  box-shadow:0 6px 24px rgba(0,0,0,.6);
+  background:rgba(12,9,26,.9);
+  border:1.5px solid rgba(255,209,102,.48);
+  box-shadow:0 6px 24px rgba(0,0,0,.65);
 }
 .vh-side{display:flex;flex-direction:column;gap:2px}
 .vh-side.right{align-items:flex-end;text-align:right}
-.vh-score{font-size:19px;font-weight:950;letter-spacing:.02em}
+.vh-score{font-size:20px;font-weight:950;letter-spacing:.02em}
 .vh-score.alb{color:#ffffff;text-shadow:0 0 12px rgba(255,255,255,.45)}
 .vh-score.negru{color:#a5b4fc;text-shadow:0 0 12px rgba(129,140,248,.55)}
 .vh-sub{font-size:11px;font-weight:800;color:var(--mu)}
@@ -145,12 +145,12 @@ button:hover{filter:brightness(1.08)}
 .milestone-toast.show{opacity:1;transform:translateX(-50%) scale(1)}
 
 /* RING BOX PROFESIONAL CU CORZI, STÂLPI DE COLȚ & PODEA 3D */
-.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:230px}
+.ring-zone{position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;height:100%}
 .ring{
   position:relative;
   width:min(920px,100%);
   height:100%;
-  min-height:220px;
+  min-height:230px;
   border-radius:22px;
   background:
     radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.22),transparent 52%),
@@ -164,16 +164,15 @@ button:hover{filter:brightness(1.08)}
   gap:8px;
   overflow:hidden;
 }
-/* Podeaua ringului + cele 3 corzi de box */
 .ring-canvas-floor{
   position:absolute;
   left:14px;
   right:14px;
   bottom:12px;
-  height:34%;
+  height:36%;
   border-radius:14px;
-  background:linear-gradient(180deg,rgba(30,41,82,.55),rgba(15,23,42,.92));
-  border-top:2px solid rgba(255,255,255,.22);
+  background:linear-gradient(180deg,rgba(30,41,82,.58),rgba(15,23,42,.94));
+  border-top:2px solid rgba(255,255,255,.24);
   pointer-events:none;
 }
 .ring-ropes{
@@ -186,7 +185,6 @@ button:hover{filter:brightness(1.08)}
     inset 0 0 0 12px rgba(59,130,246,.28);
   pointer-events:none;
 }
-/* Stâlpi de colț Alb (stânga) și Negru/Albastru (dreapta) */
 .corner-post{
   position:absolute;
   top:10px;
@@ -279,10 +277,10 @@ button:hover{filter:brightness(1.08)}
 @keyframes confettiFall{
   0%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}
   80%{opacity:1}
-  100%{transform:translateY(360px) rotate(540deg) scale(.85);opacity:0}
+  100%{transform:translateY(420px) rotate(540deg) scale(.85);opacity:0}
 }
 
-/* LUPTĂTORI DE BOX */
+/* LUPTĂTORI DE BOX MUSCULOȘI & ÎNALȚI */
 .boxer{
   position:relative;
   display:flex;
@@ -301,7 +299,7 @@ button:hover{filter:brightness(1.08)}
 .boxer:not(.down):not(.winner-lap) .b-body{animation:guardBob 1.5s ease-in-out infinite}
 @keyframes guardBob{
   0%,100%{transform:translateY(0) rotate(0deg)}
-  50%{transform:translateY(-6px) rotate(1.5deg)}
+  50%{transform:translateY(-7px) rotate(1.5deg)}
 }
 
 .boxer.alb.lunge{--tx:var(--lungeDist);--ty:-6px}
@@ -320,8 +318,8 @@ button:hover{filter:brightness(1.08)}
   100%{transform:translate(var(--tx),0) rotate(0deg)}
 }
 
-.boxer.alb.down{--tx:-18px;--ty:34px;--rot:-82deg;opacity:.86}
-.boxer.negru.down{--tx:18px;--ty:34px;--rot:82deg;opacity:.86}
+.boxer.alb.down{--tx:-18px;--ty:38px;--rot:-82deg;opacity:.86}
+.boxer.negru.down{--tx:18px;--ty:38px;--rot:82deg;opacity:.86}
 
 /* SĂRITURI DE BUCURIE + OCOLUL RINGULUI PENTRU CÂȘTIGĂTOR */
 .boxer.alb.winner-lap{
@@ -334,20 +332,20 @@ button:hover{filter:brightness(1.08)}
 }
 @keyframes lapAlb{
   0%{transform:translate(0,0) scale(1)}
-  16%{transform:translate(0,-26px) scale(1.1)}
-  34%{transform:translate(160px,-32px) scale(1.08)}
-  54%{transform:translate(160px,24px) scale(1.1)}
-  74%{transform:translate(-14px,22px) scale(1.08)}
-  88%{transform:translate(0,-20px) scale(1.1)}
+  16%{transform:translate(0,-30px) scale(1.08)}
+  34%{transform:translate(150px,-42px) scale(1.06)}
+  54%{transform:translate(150px,36px) scale(1.08)}
+  74%{transform:translate(-14px,32px) scale(1.06)}
+  88%{transform:translate(0,-24px) scale(1.08)}
   100%{transform:translate(0,0) scale(1)}
 }
 @keyframes lapNegru{
   0%{transform:translate(0,0) scale(1)}
-  16%{transform:translate(0,-26px) scale(1.1)}
-  34%{transform:translate(-160px,-32px) scale(1.08)}
-  54%{transform:translate(-160px,24px) scale(1.1)}
-  74%{transform:translate(14px,22px) scale(1.08)}
-  88%{transform:translate(0,-20px) scale(1.1)}
+  16%{transform:translate(0,-30px) scale(1.08)}
+  34%{transform:translate(-150px,-42px) scale(1.06)}
+  54%{transform:translate(-150px,36px) scale(1.08)}
+  74%{transform:translate(14px,32px) scale(1.06)}
+  88%{transform:translate(0,-24px) scale(1.08)}
   100%{transform:translate(0,0) scale(1)}
 }
 
@@ -386,7 +384,7 @@ button:hover{filter:brightness(1.08)}
 /* LACRIMI DE SUPĂRARE CÂND ESTE LA PĂMÂNT */
 .tears-wrap{
   position:absolute;
-  top:64px;
+  top:72px;
   left:50%;
   width:64px;
   height:64px;
@@ -407,7 +405,7 @@ button:hover{filter:brightness(1.08)}
 @keyframes tearDrop{
   0%{transform:translateY(0) scale(.85);opacity:0}
   25%{opacity:1}
-  100%{transform:translateY(38px) scale(1.15);opacity:0}
+  100%{transform:translateY(42px) scale(1.15);opacity:0}
 }
 
 /* TEXT MARE DEASUPRA LUPTĂTORILOR + KO ÎN LIVE */
@@ -443,12 +441,12 @@ button:hover{filter:brightness(1.08)}
 }
 
 .b-body{position:relative;display:flex;flex-direction:column;align-items:center}
-.b-svg{width:104px;height:112px;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.65))}
-.hp-wrap{width:142px;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.b-svg{width:118px;height:152px;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+.hp-wrap{width:144px;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.15)}
 .hp-fill{height:100%;width:100%;transition:width .25s ease}
 .boxer.alb .hp-fill{background:#ffffff}
 .boxer.negru .hp-fill{background:#818cf8}
-.b-pts{font-size:12.5px;color:#e2e8f0;font-weight:800}
+.b-pts{font-size:13px;color:#e2e8f0;font-weight:800}
 
 .vs-box{z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}
 .vs-badge{
@@ -482,7 +480,7 @@ button:hover{filter:brightness(1.08)}
   border:1px solid rgba(157,149,196,.24);
   border-radius:12px;
   padding:7px 12px;
-  max-height:130px;
+  max-height:120px;
   overflow-y:auto;
 }
 .zone-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
@@ -490,7 +488,7 @@ button:hover{filter:brightness(1.08)}
 .front-zone .zone-title{color:#e2e8f0}
 .hall-zone .zone-title{color:var(--mu)}
 
-.crowd{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;align-items:flex-end}
+.crowd{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:flex-end}
 
 .spec-card{
   display:inline-flex;
@@ -553,27 +551,27 @@ button:hover{filter:brightness(1.08)}
 
 /* =========================================================
    MOD POP-UP & MONITOR VERTICAL (9:16 TIKTOK LIVE)
-   Luptători mari ca la box + zonă sigură pt chat-ul TikTok
+   Luptători mai înalți, cu mușchi, mănuși albe & negre
    ========================================================= */
 body.popup-mode{overflow:hidden;background:#06040f}
 body.popup-mode .app{display:block;height:100vh}
 body.popup-mode .panel,body.popup-mode .stage-top{display:none}
 body.popup-mode .stage-wrap{width:100vw;height:100vh}
 body.popup-mode .stage-viewport{
-  padding:46px 10px 145px; /* Lasă liber sus pt bara TikTok și jos pt chat-ul TikTok */
+  padding:42px 8px 130px;
 }
 body.popup-mode .vertical-hud{display:flex}
 body.popup-mode .arena{
-  grid-template-rows:auto 2.1fr auto auto auto;
-  gap:8px;
+  grid-template-rows:auto 2.55fr auto auto auto;
+  gap:7px;
 }
 body.popup-mode .ring{
-  padding:14px 12px;
+  padding:16px 10px;
   border-radius:24px;
 }
 body.popup-mode .b-svg{
-  width:152px;
-  height:168px;
+  width:176px;
+  height:228px;
 }
 body.popup-mode .b-name{
   font-size:19px;
@@ -584,28 +582,28 @@ body.popup-mode .b-ko-badge{
   font-size:12.5px;
 }
 body.popup-mode .hp-wrap{
-  width:148px;
+  width:152px;
   height:9px;
 }
 body.popup-mode .b-pts{
   font-size:14px;
 }
 body.popup-mode .boxer{
-  --lungeDist:68px;
+  --lungeDist:66px;
 }
 body.popup-mode .fly-nick{
   --flyDist:270px;
 }
 body.popup-mode .hall-zone{
-  max-height:92px;
+  max-height:84px;
 }
 
 @media (max-aspect-ratio: 4/5) {
   .vertical-hud{display:flex}
-  .stage-viewport{padding:44px 10px 140px}
-  .arena{grid-template-rows:auto 2.1fr auto auto auto}
-  .b-svg{width:152px;height:168px}
-  .boxer{--lungeDist:68px}
+  .stage-viewport{padding:42px 8px 130px}
+  .arena{grid-template-rows:auto 2.55fr auto auto auto}
+  .b-svg{width:176px;height:228px}
+  .boxer{--lungeDist:66px}
   .fly-nick{--flyDist:270px}
 }
 
@@ -738,7 +736,7 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
         <button id="bSimChatAlb">Chat „alb”</button>
         <button id="bSimChatNegru">Chat „negru”</button>
       </div>
-      <div class="log" id="logBox">Gata de testare.</div>
+      <div class="log" id="logBox">Gata de testare (v2026.12).</div>
     </div>
   </aside>
 
@@ -761,7 +759,7 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
     </div>
 
     <div class="stage-viewport" id="stageViewport">
-      <div class="hint-banner" id="hintBanner">↗ Share = +1.000 puncte • 🥂 Cadou = +1.500 puncte — Oferă share pentru a câștiga!</div>
+      <div class="hint-banner" id="hintBanner">↗ Share = +1.000 puncte • 🥂 Cadou = +1.500 puncte — Oferă share!</div>
       <div class="milestone-toast" id="milestoneToast">🏆 1.000 puncte atinse!</div>
 
       <div class="arena" id="arenaBox">
@@ -793,7 +791,7 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
             <div class="confetti-layer alb" id="confettiAlb"></div>
             <div class="confetti-layer negru" id="confettiNegru"></div>
 
-            <!-- BOXER ALB (DETALIAT) -->
+            <!-- BOXER ALB (ÎNALT, CU MUȘCHI & MĂNUȘI 100% ALBE) -->
             <div class="boxer alb" id="fAlb">
               <span class="ko-tag">LA PODEA</span>
               <span class="win-tag">ÎNVINGĂTOR</span>
@@ -807,32 +805,28 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
                 <div class="b-ko-badge" id="koAlb">KO în live: 0</div>
               </div>
               <div class="b-body">
-                <svg class="b-svg" viewBox="0 0 120 130" aria-hidden="true">
-                  <!-- Umbră ring -->
-                  <ellipse cx="58" cy="122" rx="32" ry="7" fill="rgba(0,0,0,.55)"/>
-                  <!-- Ghete de box -->
-                  <path d="M36 112h14v8H33z" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                  <path d="M62 112h14v8H59z" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
-                  <!-- Picioare -->
-                  <rect x="40" y="88" width="10" height="24" rx="4" fill="#f1c27d"/>
-                  <rect x="62" y="88" width="10" height="24" rx="4" fill="#e0ac69"/>
-                  <!-- Șort de box Alb + Centură Aurie -->
-                  <path d="M35 66h42l4 24H31z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                  <rect x="35" y="64" width="42" height="6" rx="2" fill="#ffd166" stroke="#b45309" stroke-width="1.2"/>
-                  <!-- Trunchi atletic -->
-                  <path d="M34 38c0-5 7-8 22-8s22 3 22 8l-3 26H37z" fill="#f1c27d" stroke="#c68642" stroke-width="1.5"/>
-                  <!-- Cap + Caschetă/Păr + Privire spre dreapta -->
-                  <circle cx="56" cy="20" r="13" fill="#f1c27d" stroke="#c68642" stroke-width="1.5"/>
-                  <path d="M44 16c2-7 22-7 24 0" fill="#1e293b"/>
-                  <circle cx="62" cy="19" r="2" fill="#0f172a"/>
-                  <path d="M58 26c3 1 6 1 8 0" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                  <!-- Brațe + Mănuși mari roșii de box -->
-                  <path d="M36 42L28 56l16 4" stroke="#e0ac69" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <circle cx="52" cy="58" r="11" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
-                  <circle cx="49" cy="55" r="3" fill="rgba(255,255,255,.35)"/>
-                  <path d="M74 42l10 10-8 4" stroke="#f1c27d" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <circle cx="80" cy="49" r="12" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
-                  <circle cx="77" cy="46" r="3.5" fill="rgba(255,255,255,.4)"/>
+                <svg class="b-svg" viewBox="0 0 120 175" aria-hidden="true">
+                  <ellipse cx="60" cy="166" rx="34" ry="7" fill="rgba(0,0,0,.62)"/>
+                  <path d="M36 144h16v20H34z" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+                  <path d="M64 144h16v20H62z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+                  <path d="M37 110h15l-2 36H39z" fill="#f1c27d" stroke="#c68642" stroke-width="1.5"/>
+                  <path d="M64 110h15l-2 36H66z" fill="#e0ac69" stroke="#b47b38" stroke-width="1.5"/>
+                  <path d="M33 88h48l4 26H29z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <rect x="33" y="85" width="48" height="7" rx="2.5" fill="#ffd166" stroke="#b45309" stroke-width="1.3"/>
+                  <path d="M30 48c2-7 12-10 27-10s25 3 27 10l-5 38H35z" fill="#f1c27d" stroke="#c68642" stroke-width="1.6"/>
+                  <path d="M40 56c5 3 11 3 16 0M58 56c5 3 11 3 16 0" stroke="#c68642" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <path d="M57 58v23M48 66h18M49 74h16" stroke="#c68642" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                  <circle cx="57" cy="22" r="13.5" fill="#f1c27d" stroke="#c68642" stroke-width="1.6"/>
+                  <path d="M44 18c2-8 24-8 26 0" fill="#1e293b"/>
+                  <circle cx="63" cy="21" r="2.2" fill="#0f172a"/>
+                  <path d="M59 29c3 1 6 1 8 0" stroke="#7c2d12" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                  <!-- Brațe + MĂNUȘI 100% ALBE -->
+                  <path d="M32 50c-8 6-11 16-6 24l14 6" stroke="#e0ac69" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="46" cy="80" rx="13.5" ry="11.5" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+                  <path d="M39 76c4-2 8-2 12 0" stroke="#64748b" stroke-width="1.6" fill="none"/>
+                  <path d="M82 50c8 5 12 13 8 20l-6 4" stroke="#f1c27d" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="86" cy="72" rx="14" ry="12" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+                  <path d="M79 68c4-2 8-2 12 0" stroke="#64748b" stroke-width="1.6" fill="none"/>
                 </svg>
               </div>
               <div class="hp-wrap"><div class="hp-fill" id="hpAlb"></div></div>
@@ -844,7 +838,7 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
               <div class="move-status" id="moveStatus">În gardă</div>
             </div>
 
-            <!-- BOXER NEGRU (DETALIAT) -->
+            <!-- BOXER NEGRU (ÎNALT, CU MUȘCHI & MĂNUȘI 100% NEGRE) -->
             <div class="boxer negru" id="fNegru">
               <span class="ko-tag">LA PODEA</span>
               <span class="win-tag">ÎNVINGĂTOR</span>
@@ -858,32 +852,28 @@ body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px
                 <div class="b-ko-badge" id="koNegru">KO în live: 0</div>
               </div>
               <div class="b-body">
-                <svg class="b-svg" viewBox="0 0 120 130" aria-hidden="true">
-                  <!-- Umbră ring -->
-                  <ellipse cx="62" cy="122" rx="32" ry="7" fill="rgba(0,0,0,.6)"/>
-                  <!-- Ghete de box -->
-                  <path d="M44 112h14v8H41z" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                  <path d="M70 112h14v8H67z" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-                  <!-- Picioare -->
-                  <rect x="48" y="88" width="10" height="24" rx="4" fill="#c68642"/>
-                  <rect x="70" y="88" width="10" height="24" rx="4" fill="#a5692d"/>
-                  <!-- Șort de box Negru/Indigo + Centură Aurie -->
-                  <path d="M43 66h42l4 24H39z" fill="#111022" stroke="#818cf8" stroke-width="2"/>
-                  <rect x="43" y="64" width="42" height="6" rx="2" fill="#ffd166" stroke="#b45309" stroke-width="1.2"/>
-                  <!-- Trunchi atletic -->
-                  <path d="M42 38c0-5 7-8 22-8s22 3 22 8l-3 26H45z" fill="#c68642" stroke="#8d5524" stroke-width="1.5"/>
-                  <!-- Cap + Privire spre stânga -->
-                  <circle cx="64" cy="20" r="13" fill="#c68642" stroke="#8d5524" stroke-width="1.5"/>
-                  <path d="M52 16c2-7 22-7 24 0" fill="#090714"/>
-                  <circle cx="58" cy="19" r="2" fill="#090714"/>
-                  <path d="M54 26c3 1 6 1 8 0" stroke="#451a03" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                  <!-- Brațe + Mănuși mari albastre de box -->
-                  <path d="M84 42l8 14-16 4" stroke="#a5692d" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <circle cx="68" cy="58" r="11" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
-                  <circle cx="65" cy="55" r="3" fill="rgba(255,255,255,.35)"/>
-                  <path d="M46 42L36 52l8 4" stroke="#c68642" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <circle cx="40" cy="49" r="12" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
-                  <circle cx="37" cy="46" r="3.5" fill="rgba(255,255,255,.4)"/>
+                <svg class="b-svg" viewBox="0 0 120 175" aria-hidden="true">
+                  <ellipse cx="60" cy="166" rx="34" ry="7" fill="rgba(0,0,0,.65)"/>
+                  <path d="M40 144h16v20H38z" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+                  <path d="M68 144h16v20H66z" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+                  <path d="M41 110h15l-2 36H43z" fill="#c68642" stroke="#8d5524" stroke-width="1.5"/>
+                  <path d="M68 110h15l-2 36H70z" fill="#a5692d" stroke="#78350f" stroke-width="1.5"/>
+                  <path d="M39 88h48l4 26H35z" fill="#111022" stroke="#818cf8" stroke-width="2"/>
+                  <rect x="39" y="85" width="48" height="7" rx="2.5" fill="#ffd166" stroke="#b45309" stroke-width="1.3"/>
+                  <path d="M36 48c2-7 12-10 27-10s25 3 27 10l-5 38H41z" fill="#c68642" stroke="#8d5524" stroke-width="1.6"/>
+                  <path d="M46 56c5 3 11 3 16 0M64 56c5 3 11 3 16 0" stroke="#8d5524" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <path d="M63 58v23M54 66h18M55 74h16" stroke="#8d5524" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                  <circle cx="63" cy="22" r="13.5" fill="#c68642" stroke="#8d5524" stroke-width="1.6"/>
+                  <path d="M50 18c2-8 24-8 26 0" fill="#090714"/>
+                  <circle cx="57" cy="21" r="2.2" fill="#090714"/>
+                  <path d="M53 29c3 1 6 1 8 0" stroke="#451a03" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                  <!-- Brațe + MĂNUȘI 100% NEGRE -->
+                  <path d="M88 50c8 6 11 16 6 24l-14 6" stroke="#a5692d" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="74" cy="80" rx="13.5" ry="11.5" fill="#08070d" stroke="#52525b" stroke-width="2.4"/>
+                  <path d="M68 76c4-2 8-2 12 0" stroke="#3f3f46" stroke-width="1.6" fill="none"/>
+                  <path d="M38 50c-8 5-12 13-8 20l6 4" stroke="#c68642" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="34" cy="72" rx="14" ry="12" fill="#08070d" stroke="#52525b" stroke-width="2.4"/>
+                  <path d="M28 68c4-2 8-2 12 0" stroke="#3f3f46" stroke-width="1.6" fill="none"/>
                 </svg>
               </div>
               <div class="hp-wrap"><div class="hp-fill" id="hpNegru"></div></div>
@@ -1591,7 +1581,6 @@ $('#bFullScreen').onclick = () => {
 $('#bPopup').onclick = () => {
   const url = new URL(location.href);
   url.searchParams.set('popup', '1');
-  // Dimensiune optimizată 9:16 pentru monitorul vertical secundar
   window.open(url.toString(), 'ArenaStelelorVertical', 'width=540,height=960,menubar=no,toolbar=no,location=no,status=no,resizable=yes');
 };
 $('#inScale').oninput = e => {
